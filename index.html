@@ -38,6 +38,7 @@ body{overflow-x:clip}
 .bar{transform-origin:bottom;animation:barz 2.4s ease-in-out infinite}
 .bar:nth-child(3n){animation-delay:.4s}.bar:nth-child(3n+1){animation-delay:.8s}
 @keyframes barz{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+[role=tabpanel][hidden]{display:none!important}
 #graph .br{transition:opacity .45s}
 #graph.focus .br{opacity:.12}
 #graph.focus .br.on{opacity:1}
