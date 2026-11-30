@@ -1,382 +1,309 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المهندس سمارت</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Tajawal:wght@400;500;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{
+colors:{night:'#07161C',deep:'#0B1F26',panel:'#0F2A33',panel2:'#12313C',line:'#23505E',ink:'#EEF4F3',mut:'#A9C2C8',brand:'#1E9BD7',sky:'#7CC8E8',coral:'#F07A5A',ok:'#3DBA7E',amber:'#E0A43A'},
+fontFamily:{cairo:['Cairo','Tahoma','sans-serif'],taj:['Tajawal','Tahoma','sans-serif']},
+keyframes:{rise:{'0%':{opacity:0,transform:'translateY(30px)'},'100%':{opacity:1,transform:'none'}},ping2:{'70%':{boxShadow:'0 0 0 10px #3DBA7E00'},'100%':{boxShadow:'0 0 0 0 #3DBA7E00'}},marq:{to:{transform:'translateX(50%)'}},notif:{'0%,8%':{transform:'translateY(-130%)'},'14%,70%':{transform:'none'},'78%,100%':{transform:'translateY(-130%)'}}},
+animation:{rise:'rise .9s cubic-bezier(.2,.8,.2,1) both',ping2:'ping2 2s infinite',marq:'marq 32s linear infinite',notif:'notif 6s 1s infinite both'}
+}}}
+</script>
 <style>
-/* STYLE night network: night teal ground, glowing orbs, gold beams, glass panels
-   VOICE occasion: a company website that should feel alive, like a control room at night
-   IDEA the platform's own live dashboard: readings tick, alerts arrive, valves answer
-   PICTURE a working device card over a drifting network of connected devices
-   COLOUR deep night #07161C, panels #0F2A33, water blue #1E9BD7, alert coral #F07A5A, ok green #3DBA7E
-   TYPE Cairo 800 display + Tajawal text
-   LAYOUT laptop: title beside the live card, then full-width bands; phone: title, card, buttons, stacked bands */
-:root{color-scheme:dark;--bg:#050E0D;--p1:#0C1F1D;--p2:#132E2B;--line:#2A4542;--ink:#EEF6F4;--mut:#9FB8B4;--blue:#5BB8F0;--sky:#F2D59A;--gold:#F2D59A;--coral:#E8738F;--ok:#5ED3A6;--amber:#E9B25C}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,#12302C 0%,#050E0D 70%) fixed,var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Cairo',Tahoma,sans-serif;margin:0;line-height:1.2;text-wrap:balance}
-p{margin:0}
-a{color:var(--sky)}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(56px,8vw,110px)}
-.k{color:var(--sky);font-weight:700;font-size:16px}
-h2{font-size:clamp(28px,3.6vw,46px);font-weight:800}
-.lead{color:var(--mut);font-size:clamp(17px,1.6vw,19px);max-width:620px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:14px;font:700 17px 'Tajawal',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-.btn.pri{background:var(--gold);color:#14231F}
-.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 34px #F2D59A44}
-.btn.sec{background:#0C1F1Dcc;color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
-.btn.sec:hover{background:#132E2B}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-#prog{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(270deg,#F2D59A,#FFF4DA);z-index:60}
-header{position:sticky;top:0;z-index:50;background:#050E0Dcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:800 21px 'Cairo',sans-serif}
-.links{display:flex;gap:4px;background:#0C1F1Dcc;border:1px solid var(--line);border-radius:14px;padding:5px}
-.links a{color:var(--mut);text-decoration:none;font-weight:500;padding:7px 14px;border-radius:10px;transition:background .2s,color .2s}
-.links a:hover{color:var(--gold);background:#1C3532}
-#menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:12px;cursor:pointer}
-.hero{position:relative;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
-.glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,#2A5A4F55,transparent 65%);top:-200px;left:-160px;pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;margin-block:18px 20px}
-.hero h1 span{display:block;color:var(--sky)}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#0C1F1Dcc;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:15px;font-weight:700;color:var(--sky)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #5ED3A688;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px #3DBA7E00}100%{box-shadow:0 0 0 0 #3DBA7E00}}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.enter>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.enter>*:nth-child(2){animation-delay:.12s}.enter>*:nth-child(3){animation-delay:.24s}.enter>*:nth-child(4){animation-delay:.36s}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.live{position:relative;background:linear-gradient(180deg,#132E2Be6,#0C1F1De6);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 40px 90px #00000080;animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) both}
-.lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.lhead h3{font-size:19px}
-.on{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ok);background:#3DBA7E1c;padding:5px 12px;border-radius:99px}
-.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px}
-.met{background:#0E2422;border:1px solid #213B38;border-radius:14px;padding:14px}
-.met small{display:block;color:var(--mut);font-size:14px}
-.met b{font:800 clamp(22px,2.4vw,30px) 'Cairo',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.met i{font-style:normal;font-size:13px;color:var(--mut);margin-inline-start:4px}
-.met.warn b{color:var(--coral)}
-.fig{position:relative;height:130px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.valves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.valves button{min-height:48px;border-radius:12px;font:700 16px 'Tajawal',sans-serif;cursor:pointer;transition:transform .15s,background .2s}
-.valves button:active{transform:scale(.97)}
-#open{background:var(--gold);color:#14231F;border:0}
-#close{background:transparent;color:#FFB3C3;border:1px solid var(--coral)}
-#cmd{margin-top:12px;font-size:14px;color:var(--mut);min-height:22px}
-#cmd b{color:var(--ink)}
-.toast{position:absolute;bottom:-26px;left:-18px;display:flex;gap:12px;align-items:center;background:#132E2B;color:#EEF6F4;border:1px solid #4A2A36;border-radius:16px;padding:12px 16px;box-shadow:0 24px 50px #00000080;max-width:300px;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s,transform .45s}
-.toast.show{opacity:1;transform:none}
-.toast .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#FBDDE5;display:grid;place-items:center}
-.toast b{display:block;font-size:15px}.toast small{font-size:13px;color:var(--mut)}
-.demo{margin-top:40px;font-size:13px;color:var(--mut)}
-.marq{border-block:1px solid #ffffff10;background:#071412;overflow:hidden;padding-block:18px}
-.track{display:flex;gap:48px;width:max-content;animation:marq 32s linear infinite}
-.track span{display:inline-flex;align-items:center;gap:12px;font:700 19px 'Cairo',sans-serif;color:var(--mut);white-space:nowrap}
-.track span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #F2D59A}
-@keyframes marq{to{transform:translateX(50%)}}
-.head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{position:relative;background:linear-gradient(180deg,#132E2Bcc,#0C1F1Dcc);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:transform .3s,border-color .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),#F2D59A1f,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:#F2D59A66}
-.card:hover::before{opacity:1}
-.card .ico{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2E5A52,#0E2422);box-shadow:0 0 24px #F2D59A22;display:grid;place-items:center;margin-bottom:18px}
-.card h3{font-size:21px;margin-bottom:8px}
-.card p{color:var(--mut);font-size:16px}
-.rv{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.rv.pre{transform:translateY(40px);opacity:.15}
-.how{background:linear-gradient(180deg,#0A1C1A,#071412)}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.rail{position:absolute;top:34px;right:12.5%;left:12.5%;height:2px;background:#2A4542;border-radius:3px;overflow:hidden}
-.rail::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#F2D59A,#FFF4DA);box-shadow:0 0 12px #F2D59A;transform-origin:right;animation:fill 8s infinite}
-@keyframes fill{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
-.st{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-.st .n{width:70px;height:70px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:800 26px 'Cairo',sans-serif;color:var(--mut);animation:lit 8s infinite}
-.st:nth-child(3) .n{animation-delay:2s}.st:nth-child(4) .n{animation-delay:4s}.st:nth-child(5) .n{animation-delay:6s}
-@keyframes lit{0%,4%{border-color:var(--line);color:var(--mut);box-shadow:none}8%,90%{border-color:var(--gold);color:var(--gold);box-shadow:0 0 34px #F2D59A55}100%{border-color:var(--line);color:var(--mut)}}
-.st h3{font-size:20px}.st p{color:var(--mut);font-size:15px}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.tabs button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:700 16px 'Tajawal',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s}
-.tabs button[aria-selected=true]{background:#2B4A3F;color:var(--gold);border-color:#F2D59A88}
-.tabs i{width:10px;height:10px;border-radius:50%}
-.dom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;background:linear-gradient(180deg,#132E2Bcc,#0C1F1Dcc);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px)}
-.dom[hidden]{display:none}
-.dom h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
-.dom ul{margin:18px 0 0;padding:0 22px 0 0;color:var(--mut);display:grid;gap:8px}
-.scene{height:300px;border-radius:18px;background:radial-gradient(ellipse at 50% 60%,#133431,#081614);display:grid;place-items:center;overflow:hidden;position:relative;animation:rise .6s both}
-.scene svg{width:100%;height:100%}
+/* STYLE Tailwind build; motion borrowed from node-graph dashboards: nodes pop in, lines draw, light travels, halos pulse, rings turn, branches highlight */
+html{scroll-padding-top:80px}
+body{overflow-x:clip}
+*{min-width:0}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:draw 1.6s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes pop{to{transform:scale(1)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 3.6s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+.turn{transform-box:fill-box;transform-origin:center;animation:turn 30s linear infinite}
+.turn.rev{animation-direction:reverse;animation-duration:44s}
+@keyframes turn{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:4 14;animation:flow 1.3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.alarm{transform-box:fill-box;transform-origin:center;animation:alarm 1.5s ease-out infinite}
+@keyframes alarm{from{transform:scale(1);opacity:1}to{transform:scale(2.8);opacity:0}}
+.blink{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.bar{transform-origin:bottom;animation:barz 2.4s ease-in-out infinite}
+.bar:nth-child(3n){animation-delay:.4s}.bar:nth-child(3n+1){animation-delay:.8s}
+@keyframes barz{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+#graph .br{transition:opacity .45s}
+#graph.focus .br{opacity:.12}
+#graph.focus .br.on{opacity:1}
 .wv{animation:wv 2.4s linear infinite}.wv2{animation:wv 3.6s linear infinite reverse}
 @keyframes wv{to{transform:translateX(-60px)}}
 .lvl{animation:lvl 3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes lvl{from{transform:translateY(80px)}}
-.flow{stroke-dasharray:10 14;animation:flow 1.1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-48}}
-.gauge{animation:gauge 1.8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes gauge{from{stroke-dashoffset:251}}
-.blink{animation:blink 1s ease-in-out infinite}
+.pipe{stroke-dasharray:10 14;animation:flow 1.1s linear infinite}
 .win{fill:#163C49;stroke:#23505E;animation:lightup 2.8s ease-in-out both}
-@keyframes lightup{0%{fill:#163C49}100%{fill:#F2C46B}}
-@keyframes blink{50%{opacity:.25}}
-.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.sc{background:linear-gradient(180deg,#132E2Bcc,#0C1F1Dcc);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.sc .scene{height:220px;border-radius:0}
-.sc .t{padding:22px;display:flex;flex-direction:column;gap:8px}
-.sc h3{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tag{font:700 13px 'Tajawal',sans-serif;color:#14231F;background:var(--gold);padding:3px 10px;border-radius:99px}
-.sc p{color:var(--mut);font-size:15px}
-.belt{position:absolute;bottom:52px;right:-50px;width:40px;height:32px;border-radius:6px;background:#D9C39C;border:2px solid #B89A66;animation:belt 4.5s linear infinite}
+@keyframes lightup{to{fill:#F2C46B}}
+.belt{animation:belt 4.5s linear infinite}
 @keyframes belt{to{transform:translateX(-520px)}}
-.beam{position:absolute;bottom:52px;left:50%;margin-left:-48px;width:96px;height:124px;background:linear-gradient(180deg,#1E9BD700,#1E9BD766,#1E9BD700);animation:beam 1.5s ease-in-out infinite}
+.beam{animation:beam 1.5s ease-in-out infinite}
 @keyframes beam{0%,100%{opacity:.15}50%{opacity:1}}
 .walk{animation:walk 7s linear infinite alternate}
 @keyframes walk{to{transform:translateX(220px)}}
-.scan{position:absolute;left:0;right:0;height:2px;background:#7CC8E866;animation:scan 3s linear infinite}
+.scan{animation:scan 3s linear infinite}
 @keyframes scan{from{top:0}to{top:100%}}
-.apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.apps ul{margin:22px 0 0;padding:0 22px 0 0;display:grid;gap:12px;color:var(--mut)}
-.phone{width:270px;height:540px;margin-inline:auto;border-radius:42px;border:10px solid #1B4251;background:#F3F6F5;color:#10272F;padding:24px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 40px 90px #00000080;overflow:hidden;position:relative}
-.phone h3{font-size:19px}
-.task{background:#fff;border:1px solid #DCE4E6;border-radius:14px;padding:12px}
-.task b{display:block;font-size:14px}.task small{font-size:12px;color:#4A5A60}
-.notif{position:absolute;top:14px;right:12px;left:12px;background:#10272F;color:#EEF4F3;border-radius:16px;padding:12px;font-size:13px;display:flex;gap:10px;align-items:center;animation:notif 6s 1s infinite both}
-@keyframes notif{0%,8%{transform:translateY(-130%)}14%,70%{transform:none}78%,100%{transform:translateY(-130%)}}
-.map{flex:1;border-radius:14px;background:#DCE9EE;background-image:radial-gradient(#B5CBD3 1.2px,transparent 1.2px);background-size:16px 16px;position:relative}
-.pin{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#176B8F;border:3px solid #fff}
-.pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#176B8F;animation:ring 2.2s ease-out infinite;z-index:-1}
-@keyframes ring{to{transform:scale(3);opacity:0}}
-.contact{background:linear-gradient(135deg,#132E2B,#0A1C1A);border:1px solid #F2D59A44;box-shadow:0 0 80px #F2D59A14 inset;border-radius:30px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.contact .lead{color:#C9DAD7}
-.info{display:grid;gap:10px;margin-top:22px;font-size:18px}
-.info span{direction:ltr;unicode-bidi:isolate}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:700;font-size:15px}
-input,select,textarea{font:16px 'Tajawal',sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#081816;color:var(--ink);width:100%}
-#f-phone{direction:ltr;text-align:right}
-form .btn{background:var(--gold);color:#14231F;justify-content:center;border-radius:99px}
-#res{font-size:15px;color:#EEF4F3}
-#res a{color:var(--gold);font-weight:700}
-footer{border-top:1px solid #ffffff12;padding-block:28px;color:var(--mut);font-size:15px}
-.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-.mapsec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
-.board{position:relative;height:460px;border-radius:24px;background:radial-gradient(ellipse at 50% 50%,#163A36,#081614 75%);border:1px solid var(--line);overflow:hidden}
-.board svg{position:absolute;inset:0;width:100%;height:100%}
-.board .hal{transform-box:fill-box;transform-origin:center;animation:hal 4s ease-in-out infinite}
-.board .spn{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
-.board .flw{stroke-dasharray:4 16;animation:flow 1.4s linear infinite}
-.board .png{transform-box:fill-box;transform-origin:center;animation:png 1.6s ease-out infinite}
-.board text{font-family:'Tajawal',sans-serif}
-@keyframes hal{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes png{from{transform:scale(1);opacity:1}to{transform:scale(2.6);opacity:0}}
-.mp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px}
-.mp::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);animation:ring 2.4s ease-out infinite;animation-delay:var(--d)}
-.mp::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--c);border:3px solid #EEF4F3;box-shadow:0 2px 8px #0008}
-.chip{position:absolute;background:#0F2A33ee;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px #0007}
-.chip small{display:block;color:var(--mut);font-size:13px}
-.chip b{font:800 28px 'Cairo',sans-serif}
-.al{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;border-color:#7A3B2C;animation:blink 2.4s ease-in-out infinite}
-.al i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
-@media(max-width:900px){.mapsec{grid-template-columns:minmax(0,1fr)}.board{height:340px}}
-@media(max-width:900px){.hgrid,.dom,.apps,.contact{grid-template-columns:minmax(0,1fr)}.cards,.soon{grid-template-columns:repeat(2,minmax(0,1fr))}.toast{left:8px}}
-@media(max-width:760px){.links{display:none}.links.open{display:flex;position:absolute;top:72px;right:0;left:0;flex-direction:column;gap:0;background:#07161Cf2;border-bottom:1px solid #ffffff14;padding:8px max(4vw,16px)}.links.open a{padding:14px 0;border-bottom:1px solid #ffffff10}#menu{display:grid;place-items:center}.nav .btn.pri{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.rail{display:none}}
-@media(max-width:600px){.cards,.soon{grid-template-columns:minmax(0,1fr)}.mets{gap:8px}.met{padding:10px}.met i{display:block;margin:0}.toast{position:relative;bottom:auto;left:auto;margin-top:16px;max-width:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{transform:none;opacity:1}}
+.pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:inherit;animation:alarm 2.2s ease-out infinite;z-index:-1}
+.rail::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#1E9BD7,#7CC8E8);transform-origin:right;animation:fill 8s infinite}
+@keyframes fill{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
+.st .n{animation:lit 8s infinite}
+.st:nth-child(3) .n{animation-delay:2s}.st:nth-child(4) .n{animation-delay:4s}.st:nth-child(5) .n{animation-delay:6s}
+@keyframes lit{0%,4%{border-color:#23505E;color:#A9C2C8;box-shadow:none}8%,90%{border-color:#7CC8E8;color:#7CC8E8;box-shadow:0 0 30px #1E9BD755}100%{border-color:#23505E}}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),#1E9BD726,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.rv{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.rv.pre{transform:translateY(40px);opacity:.15}
+.toast{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s,transform .45s}
+.toast.show{opacity:1;transform:none}
+:focus-visible{outline:3px solid #7CC8E8;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.pop{transform:none}.rv.pre{transform:none;opacity:1}}
 </style>
 </head>
-<body>
-<div id="prog"></div>
-<header>
-<div class="wrap nav">
-<a class="brand" href="#top" aria-label="المهندس سمارت"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="none" stroke="#F2D59A" stroke-width="4"/><path d="M16 46V18l10 14 10-14v28" fill="none" stroke="#F2D59A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="40" r="5" fill="#F2D59A"><animate attributeName="r" values="5;6.5;5" dur="2s" repeatCount="indefinite"/></circle></svg>المهندس سمارت</a>
-<nav class="links" id="links"><a href="#features">المميزات</a><a href="#how">إزاي بتشتغل</a><a href="#map">الخريطة</a><a href="#domains">المجالات</a><a href="#soon">قريبًا</a><a href="#contact">تواصل معنا</a></nav>
-<a class="btn pri" href="#contact">اطلب عرض تجريبي</a>
-<button id="menu" aria-label="القائمة" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<body class="bg-night text-ink font-taj text-[17px] leading-relaxed">
+<div id="prog" class="fixed top-0 right-0 h-[3px] w-0 bg-gradient-to-l from-brand to-sky z-[60]"></div>
+
+<header class="sticky top-0 z-50 bg-night/80 backdrop-blur-xl border-b border-white/5">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw] h-[72px] flex items-center justify-between gap-4 relative">
+<a href="#top" class="flex items-center gap-3 font-cairo font-extrabold text-xl text-ink no-underline" aria-label="المهندس سمارت"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#176B8F"/><path d="M16 46V18l10 14 10-14v28" fill="none" stroke="#EEF4F3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="40" r="5" fill="#7CC8E8"><animate attributeName="r" values="5;6.5;5" dur="2s" repeatCount="indefinite"/></circle></svg>المهندس سمارت</a>
+<nav id="links" class="hidden md:flex gap-6 text-mut font-medium [&.open]:flex [&.open]:absolute [&.open]:top-[72px] [&.open]:inset-x-0 [&.open]:flex-col [&.open]:gap-0 [&.open]:bg-night/95 [&.open]:px-4 [&.open]:border-b [&.open]:border-white/10">
+<a href="#features" class="hover:text-ink py-3 md:py-0">المميزات</a><a href="#how" class="hover:text-ink py-3 md:py-0">إزاي بتشتغل</a><a href="#map" class="hover:text-ink py-3 md:py-0">الشبكة</a><a href="#domains" class="hover:text-ink py-3 md:py-0">المجالات</a><a href="#soon" class="hover:text-ink py-3 md:py-0">قريبًا</a><a href="#contact" class="hover:text-ink py-3 md:py-0">تواصل معنا</a></nav>
+<a href="#contact" class="hidden md:inline-flex items-center min-h-12 px-6 rounded-2xl bg-brand text-[#04141A] font-bold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_#1E9BD755]">اطلب عرض تجريبي</a>
+<button id="menu" class="md:hidden grid place-items-center w-11 h-11 rounded-xl border border-line" aria-label="القائمة" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </header>
 
 <main>
-<section class="hero" id="top">
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="glow"></div>
-<div class="wrap hgrid">
-<div class="enter">
-<span class="pill"><span class="dot"></span>منصة مراقبة وتحكم لحظية</span>
-<h1>كل أجهزتك تحت عينك،<span>لحظة بلحظة</span></h1>
-<p class="lead">عدادات المياه والكهرباء وإنذار الحريق في منصة واحدة: قراءات حيّة، تنبيهات فورية، صيانة منظمة، وتحكم في الأجهزة من الويب والموبايل.</p>
-<div class="cta"><a class="btn pri" href="#contact">اطلب عرض تجريبي</a><a class="btn sec" href="#how">شوف إزاي بتشتغل</a></div>
+<section id="top" class="relative overflow-hidden">
+<canvas id="net" class="absolute inset-0 w-full h-full opacity-60" aria-hidden="true"></canvas>
+<div class="absolute w-[640px] h-[640px] rounded-full -top-48 -left-40 pointer-events-none bg-[radial-gradient(circle,#1E9BD72e,transparent_65%)]"></div>
+<div class="relative max-w-[1240px] mx-auto px-4 sm:px-[4vw] grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center py-12 lg:py-24">
+<div>
+<span class="animate-rise inline-flex items-center gap-2.5 bg-panel2/80 border border-line rounded-full px-4 py-1.5 text-[15px] font-bold text-sky"><span class="w-2.5 h-2.5 rounded-full bg-ok animate-ping2"></span>منصة مراقبة وتحكم لحظية</span>
+<h1 class="animate-rise d1 font-cairo font-extrabold text-[clamp(36px,5.2vw,64px)] leading-[1.2] my-5">كل أجهزتك تحت عينك،<span class="block text-sky">لحظة بلحظة</span></h1>
+<p class="animate-rise d2 text-mut text-[clamp(17px,1.6vw,19px)] max-w-[620px]">عدادات المياه والكهرباء وإنذار الحريق في منصة واحدة: قراءات حيّة، تنبيهات فورية، صيانة منظمة، وتحكم في الأجهزة من الويب والموبايل.</p>
+<div class="animate-rise d3 flex flex-wrap gap-3.5 mt-8"><a href="#contact" class="inline-flex items-center min-h-12 px-7 rounded-2xl bg-brand text-[#04141A] font-bold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_#1E9BD755]">اطلب عرض تجريبي</a><a href="#how" class="inline-flex items-center min-h-12 px-7 rounded-2xl border border-[#2E6474] font-bold transition hover:bg-panel2">شوف إزاي بتشتغل</a></div>
 </div>
 <div>
-<div class="live" id="live">
-<div class="lhead"><h3>المحطة الرئيسية · مياه</h3><span class="on"><span class="dot"></span>متصل</span></div>
-<div class="mets">
-<div class="met"><small>التدفق</small><b id="m-flow">12.4</b><i>م³/س</i></div>
-<div class="met" id="w-press"><small>الضغط</small><b id="m-press">2.10</b><i>بار</i></div>
-<div class="met"><small>المنسوب</small><b id="m-level">78</b><i>٪</i></div>
+<div class="animate-rise d2 relative bg-gradient-to-b from-panel2 to-panel border border-line rounded-[26px] p-6 shadow-[0_40px_90px_#00000080]">
+<div class="flex flex-wrap justify-between items-center gap-3"><h3 class="font-cairo text-[19px]">المحطة الرئيسية · مياه</h3><span class="inline-flex items-center gap-2 text-sm font-bold text-ok bg-ok/10 px-3 py-1 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-ok animate-ping2"></span>متصل</span></div>
+<div class="grid grid-cols-3 gap-2 sm:gap-3 my-4">
+<div class="bg-deep rounded-2xl p-3 sm:p-3.5"><small class="block text-mut text-sm">التدفق</small><b id="m-flow" class="font-cairo font-extrabold text-[clamp(22px,2.4vw,30px)] tabular-nums">12.4</b> <i class="not-italic text-[13px] text-mut block sm:inline">م³/س</i></div>
+<div id="w-press" class="bg-deep rounded-2xl p-3 sm:p-3.5 [&.warn_b]:text-coral"><small class="block text-mut text-sm">الضغط</small><b id="m-press" class="font-cairo font-extrabold text-[clamp(22px,2.4vw,30px)] tabular-nums">2.10</b> <i class="not-italic text-[13px] text-mut block sm:inline">بار</i></div>
+<div class="bg-deep rounded-2xl p-3 sm:p-3.5"><small class="block text-mut text-sm">المنسوب</small><b id="m-level" class="font-cairo font-extrabold text-[clamp(22px,2.4vw,30px)] tabular-nums">78</b><i class="not-italic text-[13px] text-mut">٪</i></div>
 </div>
-<div class="fig"><svg id="spark" aria-label="رسم الضغط خلال آخر دقيقة"></svg></div>
-<div class="valves"><button id="open" type="button">فتح المحبس</button><button id="close" type="button">غلق المحبس</button></div>
-<p id="cmd" aria-live="polite">جرّب: اضغط على أي زر وشوف الأمر بيروح للجهاز.</p>
-<div class="toast" id="toast" role="status"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5421F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span><b id="t-title">انخفاض الضغط</b><small id="t-sub">المحطة الرئيسية · تم إشعار المسؤول</small></span></div>
+<div class="relative h-[130px]"><svg id="spark" class="absolute inset-0 w-full h-full" aria-label="رسم الضغط خلال آخر دقيقة"></svg></div>
+<div class="grid grid-cols-2 gap-2.5 mt-4"><button id="open" type="button" class="min-h-12 rounded-xl bg-brand text-[#04141A] font-bold active:scale-95 transition">فتح المحبس</button><button id="close" type="button" class="min-h-12 rounded-xl border border-coral text-[#F59A80] font-bold active:scale-95 transition">غلق المحبس</button></div>
+<p id="cmd" class="mt-3 text-sm text-mut min-h-[22px]" aria-live="polite">جرّب: اضغط على أي زر وشوف الأمر بيروح للجهاز.</p>
+<div id="toast" role="status" class="toast absolute -bottom-7 left-2 lg:-left-4 flex gap-3 items-center bg-ink text-[#10272F] rounded-2xl px-4 py-3 shadow-[0_24px_50px_#00000080] max-w-[300px]"><span class="grid place-items-center flex-none w-10 h-10 rounded-xl bg-[#FCE2D9]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5421F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span><b id="t-title" class="block text-[15px]">انخفاض الضغط</b><small id="t-sub" class="text-[13px] text-[#4A5A60]">المحطة الرئيسية · تم إشعار المسؤول</small></span></div>
 </div>
-<p class="demo">عرض توضيحي بقراءات تجريبية.</p>
-</div>
-</div>
-</section>
-
-<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
-
-<section class="band" id="features">
-<div class="wrap">
-<div class="head rv"><span class="k">المميزات</span><h2>كل اللي محتاجه عشان تدير أجهزتك من مكان واحد</h2></div>
-<div class="cards" id="cards"></div>
-</div>
-</section>
-
-<section class="band how" id="how">
-<div class="wrap">
-<div class="head rv" style="text-align:center;align-items:center"><span class="k">إزاي بتشتغل</span><h2>من قراءة الجهاز لقفل البلاغ</h2></div>
-<div class="steps">
-<div class="rail"></div>
-<div class="st"><span class="n">١</span><h3>الجهاز يبعت</h3><p>قراءة كل دقيقة أو حسب الإعداد</p></div>
-<div class="st"><span class="n">٢</span><h3>المنصة تحلل</h3><p>وتطبق القواعد اللي إنت كاتبها</p></div>
-<div class="st"><span class="n">٣</span><h3>تنبيه فوري</h3><p>على الموبايل والبريد، وتصعيد لو محدش رد</p></div>
-<div class="st"><span class="n">٤</span><h3>الفني يتحرك</h3><p>مهمة صيانة تتابعها لحد ما تتقفل</p></div>
+<p class="mt-10 text-[13px] text-mut">عرض توضيحي بقراءات تجريبية.</p>
 </div>
 </div>
 </section>
 
-<section class="band" id="map">
-<div class="wrap mapsec">
-<div class="rv"><span class="k">خريطة الأجهزة</span><h2 style="margin-top:12px">شبكة أجهزتك كلها في نظرة واحدة</h2><p class="lead" style="margin-top:14px">كل جهاز بمكانه ولونه حسب حالته: شغال، فيه تنبيه، أو متوقف. اضغط على أي جهاز تفتح صفحته، أو خد الاتجاهات لحد عنده.</p>
-<ul style="margin:20px 0 0;padding:0 22px 0 0;display:grid;gap:10px;color:var(--mut)"><li>كل مجال بلونه: مياه، كهرباء، حريق، زراعة</li><li>أقرب جهاز لمكانك على الموبايل</li><li>التنبيه يظهر على الجهاز نفسه في الخريطة</li></ul></div>
-<div class="board rv"><svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="شبكة أجهزة المؤسسة: أربعة مجالات حول المؤسسة، وثلاثة أجهزة عليها تنبيهات"><defs><radialGradient id="g-water" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#5BB8F0"/><stop offset="1" stop-color="#5BB8F0" stop-opacity=".25"/></radialGradient><radialGradient id="h-water"><stop offset="0" stop-color="#5BB8F0" stop-opacity=".55"/><stop offset="1" stop-color="#5BB8F0" stop-opacity="0"/></radialGradient><radialGradient id="g-power" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E9B25C"/><stop offset="1" stop-color="#E9B25C" stop-opacity=".25"/></radialGradient><radialGradient id="h-power"><stop offset="0" stop-color="#E9B25C" stop-opacity=".55"/><stop offset="1" stop-color="#E9B25C" stop-opacity="0"/></radialGradient><radialGradient id="g-fire" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E8738F"/><stop offset="1" stop-color="#E8738F" stop-opacity=".25"/></radialGradient><radialGradient id="h-fire"><stop offset="0" stop-color="#E8738F" stop-opacity=".55"/><stop offset="1" stop-color="#E8738F" stop-opacity="0"/></radialGradient><radialGradient id="g-farm" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#5ED3A6"/><stop offset="1" stop-color="#5ED3A6" stop-opacity=".25"/></radialGradient><radialGradient id="h-farm"><stop offset="0" stop-color="#5ED3A6" stop-opacity=".55"/><stop offset="1" stop-color="#5ED3A6" stop-opacity="0"/></radialGradient><radialGradient id="g-gold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F2D59A"/><stop offset="1" stop-color="#F2D59A" stop-opacity=".25"/></radialGradient><radialGradient id="h-gold"><stop offset="0" stop-color="#F2D59A" stop-opacity=".55"/><stop offset="1" stop-color="#F2D59A" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#F2D59A" stop-opacity=".9"/><stop offset="1" stop-color="#F2D59A" stop-opacity=".1"/></linearGradient></defs><path d="M470 410 Q390.0 280.0 250 230" stroke="url(#beam)" stroke-width="5" fill="none" opacity=".55"/><path d="M470 410 Q390.0 280.0 250 230" stroke="#FCE7BE" stroke-width="1.6" fill="none" class="flw"/><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M470 410 Q390.0 280.0 250 230"/></circle><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M470 410 Q390.0 280.0 250 230"/></circle><path d="M470 410 Q625.0 265.0 720 200" stroke="url(#beam)" stroke-width="5" fill="none" opacity=".55"/><path d="M470 410 Q625.0 265.0 720 200" stroke="#FCE7BE" stroke-width="1.6" fill="none" class="flw"/><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M470 410 Q625.0 265.0 720 200"/></circle><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M470 410 Q625.0 265.0 720 200"/></circle><path d="M470 410 Q645.0 460.0 760 590" stroke="url(#beam)" stroke-width="5" fill="none" opacity=".55"/><path d="M470 410 Q645.0 460.0 760 590" stroke="#FCE7BE" stroke-width="1.6" fill="none" class="flw"/><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M470 410 Q645.0 460.0 760 590"/></circle><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M470 410 Q645.0 460.0 760 590"/></circle><path d="M470 410 Q380.0 465.0 230 600" stroke="url(#beam)" stroke-width="5" fill="none" opacity=".55"/><path d="M470 410 Q380.0 465.0 230 600" stroke="#FCE7BE" stroke-width="1.6" fill="none" class="flw"/><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M470 410 Q380.0 465.0 230 600"/></circle><circle r="3" fill="#FFF3D6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M470 410 Q380.0 465.0 230 600"/></circle><path d="M250 230 L157 318" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L136 262" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L107 200" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L162 158" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L195 102" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L260 100" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M250 230 L310 134" stroke="#5BB8F0" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L676 69" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L737 89" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L799 92" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L822 150" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L835 202" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M720 200 L837 264" stroke="#E9B25C" stroke-opacity=".35" stroke-width="1"/><path d="M760 590 L903 529" stroke="#E8738F" stroke-opacity=".35" stroke-width="1"/><path d="M760 590 L876 599" stroke="#E8738F" stroke-opacity=".35" stroke-width="1"/><path d="M760 590 L864 654" stroke="#E8738F" stroke-opacity=".35" stroke-width="1"/><path d="M760 590 L834 714" stroke="#E8738F" stroke-opacity=".35" stroke-width="1"/><path d="M760 590 L769 752" stroke="#E8738F" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L272 735" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L206 730" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L129 729" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L128 647" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L73 592" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M230 600 L121 536" stroke="#5ED3A6" stroke-opacity=".35" stroke-width="1"/><path d="M195 102 L769 752" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M162 158 L272 735" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M799 92 L769 752" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M128 647 L260 100" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M162 158 L272 735" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M272 735 L129 729" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M310 134 L835 202" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M162 158 L769 752" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><path d="M73 592 L107 200" stroke="#8FB9B4" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 5"/><circle cx="157" cy="318" r="10" fill="url(#h-water)"/><circle cx="157" cy="318" r="4.5" fill="#5BB8F0"/><text x="167" y="322" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد المبنى أ</text><circle cx="136" cy="262" r="10" fill="url(#h-water)"/><circle cx="136" cy="262" r="4.5" fill="#5BB8F0"/><text x="146" y="266" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">محبس الخط ٣</text><circle cx="107" cy="200" r="9" fill="none" stroke="#FF6B6B" stroke-width="1.5" class="png"/><circle cx="107" cy="200" r="10" fill="url(#h-water)"/><circle cx="107" cy="200" r="4.5" fill="#FF6B6B"/><text x="117" y="204" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">حساس ضغط ٢</text><circle cx="162" cy="158" r="10" fill="url(#h-water)"/><circle cx="162" cy="158" r="4.5" fill="#5BB8F0"/><text x="172" y="162" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">خزان ٢</text><circle cx="195" cy="102" r="10" fill="url(#h-water)"/><circle cx="195" cy="102" r="4.5" fill="#5BB8F0"/><text x="205" y="106" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد المبنى ب</text><circle cx="260" cy="100" r="10" fill="url(#h-water)"/><circle cx="260" cy="100" r="4.5" fill="#5BB8F0"/><text x="270" y="104" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">طلمبة ١</text><circle cx="310" cy="134" r="10" fill="url(#h-water)"/><circle cx="310" cy="134" r="4.5" fill="#5BB8F0"/><text x="320" y="138" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">محبس الخط ١</text><circle cx="676" cy="69" r="10" fill="url(#h-power)"/><circle cx="676" cy="69" r="4.5" fill="#E9B25C"/><text x="686" y="73" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد المصنع</text><circle cx="737" cy="89" r="9" fill="none" stroke="#FF6B6B" stroke-width="1.5" class="png"/><circle cx="737" cy="89" r="10" fill="url(#h-power)"/><circle cx="737" cy="89" r="4.5" fill="#FF6B6B"/><text x="747" y="93" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">لوحة الأحمال</text><circle cx="799" cy="92" r="10" fill="url(#h-power)"/><circle cx="799" cy="92" r="4.5" fill="#E9B25C"/><text x="809" y="96" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد المبنى أ</text><circle cx="822" cy="150" r="10" fill="url(#h-power)"/><circle cx="822" cy="150" r="4.5" fill="#E9B25C"/><text x="832" y="154" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">مولد ١</text><circle cx="835" cy="202" r="10" fill="url(#h-power)"/><circle cx="835" cy="202" r="4.5" fill="#E9B25C"/><text x="845" y="206" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد الإدارة</text><circle cx="837" cy="264" r="10" fill="url(#h-power)"/><circle cx="837" cy="264" r="4.5" fill="#E9B25C"/><text x="847" y="268" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">محول ٢</text><circle cx="903" cy="529" r="9" fill="none" stroke="#FF6B6B" stroke-width="1.5" class="png"/><circle cx="903" cy="529" r="10" fill="url(#h-fire)"/><circle cx="903" cy="529" r="4.5" fill="#FF6B6B"/><text x="913" y="533" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">لوحة الدور ٤</text><circle cx="876" cy="599" r="10" fill="url(#h-fire)"/><circle cx="876" cy="599" r="4.5" fill="#E8738F"/><text x="886" y="603" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">لوحة الدور ٢</text><circle cx="864" cy="654" r="10" fill="url(#h-fire)"/><circle cx="864" cy="654" r="4.5" fill="#E8738F"/><text x="874" y="658" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">كاشف دخان ٧</text><circle cx="834" cy="714" r="10" fill="url(#h-fire)"/><circle cx="834" cy="714" r="4.5" fill="#E8738F"/><text x="844" y="718" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">لوحة الجراج</text><circle cx="769" cy="752" r="10" fill="url(#h-fire)"/><circle cx="769" cy="752" r="4.5" fill="#E8738F"/><text x="779" y="756" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">كاشف دخان ٣</text><circle cx="272" cy="735" r="10" fill="url(#h-farm)"/><circle cx="272" cy="735" r="4.5" fill="#5ED3A6"/><text x="282" y="739" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">محبس القطعة ٣</text><circle cx="206" cy="730" r="10" fill="url(#h-farm)"/><circle cx="206" cy="730" r="4.5" fill="#5ED3A6"/><text x="216" y="734" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">خزان الري</text><circle cx="129" cy="729" r="10" fill="url(#h-farm)"/><circle cx="129" cy="729" r="4.5" fill="#5ED3A6"/><text x="139" y="733" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">عداد البئر</text><circle cx="128" cy="647" r="10" fill="url(#h-farm)"/><circle cx="128" cy="647" r="4.5" fill="#5ED3A6"/><text x="138" y="651" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">محبس القطعة ١</text><circle cx="73" cy="592" r="10" fill="url(#h-farm)"/><circle cx="73" cy="592" r="4.5" fill="#5ED3A6"/><text x="83" y="596" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">حساس رطوبة ٢</text><circle cx="121" cy="536" r="10" fill="url(#h-farm)"/><circle cx="121" cy="536" r="4.5" fill="#5ED3A6"/><text x="131" y="540" font-size="11" fill="#C9DAD7" text-anchor="start" direction="rtl" style="paint-order:stroke;stroke:#071513;stroke-width:3px">طلمبة الري</text><circle cx="250" cy="230" r="44" fill="url(#h-water)" class="hal"/><circle cx="250" cy="230" r="22" fill="url(#g-water)" stroke="#FFFFFF" stroke-opacity=".5"/><circle cx="250" cy="230" r="30" fill="none" stroke="#5BB8F0" stroke-opacity=".45" stroke-dasharray="2 4" class="spn"/><text x="250" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#EEF6F4" style="paint-order:stroke;stroke:#071513;stroke-width:4px">المياه</text><g transform="translate(236 264)"><rect width="28" height="16" rx="8" fill="#0E2422" stroke="#5BB8F0" stroke-opacity=".6"/><text x="14" y="12" text-anchor="middle" font-size="10" fill="#EEF6F4">٤٢</text></g><circle cx="720" cy="200" r="44" fill="url(#h-power)" class="hal"/><circle cx="720" cy="200" r="22" fill="url(#g-power)" stroke="#FFFFFF" stroke-opacity=".5"/><circle cx="720" cy="200" r="30" fill="none" stroke="#E9B25C" stroke-opacity=".45" stroke-dasharray="2 4" class="spn"/><text x="720" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#EEF6F4" style="paint-order:stroke;stroke:#071513;stroke-width:4px">الكهرباء</text><g transform="translate(706 234)"><rect width="28" height="16" rx="8" fill="#0E2422" stroke="#E9B25C" stroke-opacity=".6"/><text x="14" y="12" text-anchor="middle" font-size="10" fill="#EEF6F4">٢٨</text></g><circle cx="760" cy="590" r="44" fill="url(#h-fire)" class="hal"/><circle cx="760" cy="590" r="22" fill="url(#g-fire)" stroke="#FFFFFF" stroke-opacity=".5"/><circle cx="760" cy="590" r="30" fill="none" stroke="#E8738F" stroke-opacity=".45" stroke-dasharray="2 4" class="spn"/><text x="760" y="550" text-anchor="middle" font-size="14" font-weight="700" fill="#EEF6F4" style="paint-order:stroke;stroke:#071513;stroke-width:4px">إنذار الحريق</text><g transform="translate(746 624)"><rect width="28" height="16" rx="8" fill="#0E2422" stroke="#E8738F" stroke-opacity=".6"/><text x="14" y="12" text-anchor="middle" font-size="10" fill="#EEF6F4">١٦</text></g><circle cx="230" cy="600" r="44" fill="url(#h-farm)" class="hal"/><circle cx="230" cy="600" r="22" fill="url(#g-farm)" stroke="#FFFFFF" stroke-opacity=".5"/><circle cx="230" cy="600" r="30" fill="none" stroke="#5ED3A6" stroke-opacity=".45" stroke-dasharray="2 4" class="spn"/><text x="230" y="560" text-anchor="middle" font-size="14" font-weight="700" fill="#EEF6F4" style="paint-order:stroke;stroke:#071513;stroke-width:4px">الزراعة والري</text><g transform="translate(216 634)"><rect width="28" height="16" rx="8" fill="#0E2422" stroke="#5ED3A6" stroke-opacity=".6"/><text x="14" y="12" text-anchor="middle" font-size="10" fill="#EEF6F4">٢٢</text></g><circle cx="470" cy="410" r="90" fill="url(#h-gold)" class="hal"/><circle cx="470" cy="410" r="58" fill="none" stroke="#F2D59A" stroke-opacity=".35"/><circle cx="470" cy="410" r="70" fill="none" stroke="#F2D59A" stroke-opacity=".18" stroke-dasharray="1 6" class="spn"/><circle cx="470" cy="410" r="34" fill="url(#g-gold)" stroke="#FFF4DA" stroke-width="1.5"/><text x="470" y="492" text-anchor="middle" font-size="16" font-weight="800" fill="#FFF4DA" style="paint-order:stroke;stroke:#071513;stroke-width:4px">مؤسستك</text><text x="470" y="510" text-anchor="middle" font-size="11" fill="#9FB8B4">١٠٨ أجهزة · ٣ تنبيهات</text></svg>
-<div class="chip" style="top:16px;left:16px"><small>أجهزة متصلة</small><b>108</b></div>
-<div class="chip al" style="bottom:16px;right:16px"><i></i>٣ أجهزة عليها تنبيه</div>
+<div class="border-y border-white/5 bg-deep overflow-hidden py-4" aria-hidden="true"><div id="track" class="flex gap-12 w-max animate-marq"></div></div>
+
+<section id="features" class="py-16 lg:py-28">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
+<div class="rv flex flex-col gap-3 mb-10"><span class="text-sky font-bold">المميزات</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)] leading-tight">كل اللي محتاجه عشان تدير أجهزتك من مكان واحد</h2></div>
+<div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</div>
+</section>
+
+<section id="how" class="py-16 lg:py-28 bg-panel">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
+<div class="rv flex flex-col items-center text-center gap-3 mb-12"><span class="text-sky font-bold">إزاي بتشتغل</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)]">من قراءة الجهاز لقفل البلاغ</h2></div>
+<div class="relative grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-5">
+<div class="rail hidden md:block absolute top-[34px] right-[12.5%] left-[12.5%] h-[3px] bg-line rounded overflow-hidden"></div>
+<div class="st relative flex flex-col items-center text-center gap-2.5"><span class="n grid place-items-center w-[70px] h-[70px] rounded-full bg-night border-2 border-line font-cairo font-extrabold text-[26px] text-mut">١</span><h3 class="font-cairo text-xl">الجهاز يبعت</h3><p class="text-mut text-[15px]">قراءة كل دقيقة أو حسب الإعداد</p></div>
+<div class="st relative flex flex-col items-center text-center gap-2.5"><span class="n grid place-items-center w-[70px] h-[70px] rounded-full bg-night border-2 border-line font-cairo font-extrabold text-[26px] text-mut">٢</span><h3 class="font-cairo text-xl">المنصة تحلل</h3><p class="text-mut text-[15px]">وتطبق القواعد اللي إنت كاتبها</p></div>
+<div class="st relative flex flex-col items-center text-center gap-2.5"><span class="n grid place-items-center w-[70px] h-[70px] rounded-full bg-night border-2 border-line font-cairo font-extrabold text-[26px] text-mut">٣</span><h3 class="font-cairo text-xl">تنبيه فوري</h3><p class="text-mut text-[15px]">على الموبايل والبريد، وتصعيد لو محدش رد</p></div>
+<div class="st relative flex flex-col items-center text-center gap-2.5"><span class="n grid place-items-center w-[70px] h-[70px] rounded-full bg-night border-2 border-line font-cairo font-extrabold text-[26px] text-mut">٤</span><h3 class="font-cairo text-xl">الفني يتحرك</h3><p class="text-mut text-[15px]">مهمة صيانة تتابعها لحد ما تتقفل</p></div>
 </div>
 </div>
 </section>
 
-<section class="band" id="domains">
-<div class="wrap">
-<div class="head rv"><span class="k">المجالات</span><h2>منصة واحدة لأكتر من مجال</h2><p class="lead">ابدأ بمجال واحد، وضيف الباقي بعدين من غير ما تغير حاجة.</p></div>
-<div class="tabs" role="tablist" id="tabs"></div>
+<section id="map" class="py-16 lg:py-28">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw] grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-center">
+<div class="rv">
+<span class="text-sky font-bold">شبكة الأجهزة</span>
+<h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)] leading-tight mt-3">كل أجهزتك متوصلة قدامك</h2>
+<p class="text-mut mt-3.5">مرّر على أي مجال تشوف أجهزته بس، والأجهزة اللي عليها تنبيه بتنبض بالأحمر.</p>
+<div id="dpanel" class="mt-6 bg-panel border border-line rounded-2xl p-5 transition">
+<div class="flex items-center justify-between"><b id="dp-name" class="font-cairo text-xl">كل المجالات</b><span id="dp-dot" class="w-3 h-3 rounded-full bg-sky"></span></div>
+<div class="grid grid-cols-3 gap-3 mt-4 text-center">
+<div class="bg-deep rounded-xl p-3"><b id="dp-dev" class="font-cairo text-2xl tabular-nums">0</b><small class="block text-mut text-[13px]">جهاز</small></div>
+<div class="bg-deep rounded-xl p-3"><b id="dp-al" class="font-cairo text-2xl tabular-nums text-coral">0</b><small class="block text-mut text-[13px]">تنبيه</small></div>
+<div class="bg-deep rounded-xl p-3"><b id="dp-on" class="font-cairo text-2xl tabular-nums text-ok">0</b><small class="block text-mut text-[13px]">شغال</small></div>
+</div>
+<div id="dp-bars" class="flex items-end gap-[3px] h-12 mt-4" aria-hidden="true"></div>
+<p class="text-[13px] text-mut mt-2">نشاط القراءات في آخر ساعة</p>
+</div>
+</div>
+<div class="rv relative h-[480px] rounded-[26px] border border-line overflow-hidden bg-[radial-gradient(ellipse_at_50%_50%,#123844,#081A20_75%)]">
+<svg id="graph" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" class="absolute inset-0 w-full h-full" role="img" aria-label="شبكة توضيحية: أربعة مجالات حول مؤسستك، وثلاثة أجهزة عليها تنبيه"></svg>
+<div class="absolute bottom-3 right-3 flex flex-wrap gap-2" id="legend"></div>
+</div>
+</div>
+</section>
+
+<section id="domains" class="py-16 lg:py-28 bg-panel">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
+<div class="rv flex flex-col gap-3 mb-8"><span class="text-sky font-bold">المجالات</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)]">منصة واحدة لأكتر من مجال</h2><p class="text-mut max-w-[620px]">ابدأ بمجال واحد، وضيف الباقي بعدين من غير ما تغير حاجة.</p></div>
+<div id="tabs" role="tablist" class="flex flex-wrap gap-2.5 mb-7"></div>
 <div id="panels"></div>
 </div>
 </section>
 
-<section class="band how" id="soon">
-<div class="wrap">
-<div class="head rv"><span class="k">قريبًا</span><h2>خدمات جاية على نفس المنصة</h2></div>
-<div class="soon">
-<article class="sc rv"><div class="scene"><svg viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 160H340M110 0V220M250 0V220" stroke="#163C49" stroke-width="14"/><path id="road" d="M30 190C80 190 90 120 150 120S230 50 310 40" fill="none" stroke="#23505E" stroke-width="10" stroke-linecap="round"/><path d="M30 190C80 190 90 120 150 120S230 50 310 40" fill="none" stroke="#1E9BD7" stroke-width="4" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"><animate attributeName="stroke-dashoffset" values="400;0" dur="5s" repeatCount="indefinite"/></path><circle cx="30" cy="190" r="7" fill="#3DBA7E"/><circle cx="310" cy="40" r="7" fill="#F07A5A"/><g><rect x="-14" y="-9" width="28" height="18" rx="6" fill="#7CC8E8" stroke="#07161C" stroke-width="2.5"/><path d="M6 -5L12 0L6 5" fill="#07161C"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" path="M30 190C80 190 90 120 150 120S230 50 310 40"/></g></svg></div><div class="t"><h3>تتبع العربيات <span class="tag">قريبًا</span></h3><p>مكان كل عربية وسرعتها ومسارها على الخريطة، وتنبيه لو خرجت من المنطقة المحددة.</p></div></article>
-<article class="sc rv"><div class="scene"><div style="position:absolute;bottom:40px;left:0;right:0;height:12px;background:#23505E"></div><div class="belt"></div><div class="belt" style="animation-delay:1.5s"></div><div class="belt" style="animation-delay:3s"></div><div style="position:absolute;bottom:52px;left:50%;margin-left:-62px;width:124px;height:140px;border:13px solid #2E6474;border-bottom:0;border-radius:16px 16px 0 0"></div><div class="beam"></div></div><div class="t"><h3>RFID وNFC <span class="tag">قريبًا</span></h3><p>بوابات بتسجل اللي دخل وخرج من المخزن، وكروت على الأجهزة تثبت زيارة الفني.</p></div></article>
-<article class="sc rv"><div class="scene" style="background:#1B2B30"><div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:#24383E"></div><div style="position:absolute;bottom:50px;right:40px;width:64px;height:92px;background:#2D454C;border-radius:4px"></div><div class="walk" style="position:absolute;bottom:42px;left:24px;width:24px;height:64px"><div style="width:18px;height:18px;border-radius:50%;background:#8FA9B0;margin:0 auto"></div><div style="width:24px;height:42px;border-radius:10px 10px 4px 4px;background:#8FA9B0;margin-top:4px"></div><div class="blink" style="position:absolute;inset:-9px -11px;border:2px solid #F2B84B;border-radius:4px;animation-duration:2s"></div></div><div class="scan"></div><span style="position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:#0008;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700"><span class="blink" style="width:8px;height:8px;border-radius:50%;background:#E5484D"></span>مباشر</span></div><div class="t"><h3>بث الكاميرات <span class="tag">قريبًا</span></h3><p>شوف الكاميرا جنب الجهاز، ولما يحصل إنذار كاميرا المكان تتفتح تلقائيًا.</p></div></article>
+<section id="soon" class="py-16 lg:py-28">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
+<div class="rv flex flex-col gap-3 mb-10"><span class="text-sky font-bold">قريبًا</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)]">خدمات جاية على نفس المنصة</h2></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<article class="rv bg-panel border border-line rounded-[22px] overflow-hidden flex flex-col"><div class="relative h-[220px] bg-deep overflow-hidden"><svg viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full" aria-hidden="true"><path d="M0 160H340M110 0V220M250 0V220" stroke="#163C49" stroke-width="14"/><path d="M30 190C80 190 90 120 150 120S230 50 310 40" fill="none" stroke="#23505E" stroke-width="10" stroke-linecap="round"/><path d="M30 190C80 190 90 120 150 120S230 50 310 40" fill="none" stroke="#1E9BD7" stroke-width="4" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"><animate attributeName="stroke-dashoffset" values="400;0" dur="5s" repeatCount="indefinite"/></path><circle cx="30" cy="190" r="7" fill="#3DBA7E"/><circle cx="310" cy="40" r="7" fill="#F07A5A"/><g><rect x="-14" y="-9" width="28" height="18" rx="6" fill="#7CC8E8" stroke="#07161C" stroke-width="2.5"/><path d="M6 -5L12 0L6 5" fill="#07161C"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" path="M30 190C80 190 90 120 150 120S230 50 310 40"/></g></svg></div><div class="p-5 flex flex-col gap-2"><h3 class="font-cairo text-xl flex flex-wrap items-center gap-2.5">تتبع العربيات <span class="text-[13px] font-bold text-[#04141A] bg-amber px-2.5 py-0.5 rounded-full">قريبًا</span></h3><p class="text-mut text-[15px]">مكان كل عربية وسرعتها ومسارها على الخريطة، وتنبيه لو خرجت من المنطقة المحددة.</p></div></article>
+<article class="rv bg-panel border border-line rounded-[22px] overflow-hidden flex flex-col"><div class="relative h-[220px] bg-deep overflow-hidden"><div class="absolute bottom-10 inset-x-0 h-3 bg-line"></div><div class="belt absolute bottom-[52px] -right-[50px] w-10 h-8 rounded-md bg-[#D9C39C] border-2 border-[#B89A66]"></div><div class="belt absolute bottom-[52px] -right-[50px] w-10 h-8 rounded-md bg-[#D9C39C] border-2 border-[#B89A66] [animation-delay:1.5s]"></div><div class="belt absolute bottom-[52px] -right-[50px] w-10 h-8 rounded-md bg-[#D9C39C] border-2 border-[#B89A66] [animation-delay:3s]"></div><div class="absolute bottom-[52px] left-1/2 -ml-[62px] w-[124px] h-[140px] border-[13px] border-b-0 border-[#2E6474] rounded-t-2xl"></div><div class="beam absolute bottom-[52px] left-1/2 -ml-12 w-24 h-[124px] bg-gradient-to-b from-transparent via-brand/40 to-transparent"></div></div><div class="p-5 flex flex-col gap-2"><h3 class="font-cairo text-xl flex flex-wrap items-center gap-2.5">RFID وNFC <span class="text-[13px] font-bold text-[#04141A] bg-amber px-2.5 py-0.5 rounded-full">قريبًا</span></h3><p class="text-mut text-[15px]">بوابات بتسجل اللي دخل وخرج من المخزن، وكروت على الأجهزة تثبت زيارة الفني.</p></div></article>
+<article class="rv bg-panel border border-line rounded-[22px] overflow-hidden flex flex-col"><div class="relative h-[220px] bg-[#1B2B30] overflow-hidden"><div class="absolute bottom-0 inset-x-0 h-20 bg-[#24383E]"></div><div class="absolute bottom-[50px] right-10 w-16 h-[92px] bg-[#2D454C] rounded"></div><div class="walk absolute bottom-[42px] left-6 w-6 h-16"><div class="w-[18px] h-[18px] rounded-full bg-[#8FA9B0] mx-auto"></div><div class="w-6 h-[42px] rounded-t-[10px] rounded-b bg-[#8FA9B0] mt-1"></div><div class="blink absolute -inset-x-3 -inset-y-2 border-2 border-[#F2B84B] rounded [animation-duration:2s]"></div></div><div class="scan absolute inset-x-0 h-0.5 bg-sky/40"></div><span class="absolute top-3 right-3 flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-lg text-[13px] font-bold"><span class="blink w-2 h-2 rounded-full bg-[#E5484D]"></span>مباشر</span></div><div class="p-5 flex flex-col gap-2"><h3 class="font-cairo text-xl flex flex-wrap items-center gap-2.5">بث الكاميرات <span class="text-[13px] font-bold text-[#04141A] bg-amber px-2.5 py-0.5 rounded-full">قريبًا</span></h3><p class="text-mut text-[15px]">شوف الكاميرا جنب الجهاز، ولما يحصل إنذار كاميرا المكان تتفتح تلقائيًا.</p></div></article>
 </div>
 </div>
 </section>
 
-<section class="band">
-<div class="wrap apps">
-<div class="rv"><span class="k">ويب وموبايل</span><h2 style="margin-top:12px">لوحة تحكم للإدارة، وتطبيق للفني في الموقع</h2>
-<ul><li>إشعارات فورية حسب مسؤولية كل شخص</li><li>امسح كود QR على الجهاز تفتح صفحته</li><li>«مهامي» للفني، والاتجاهات لحد الجهاز</li><li>فتح وغلق المحابس من الموبايل</li><li>عربي وإنجليزي، ويشتغل على Android وiOS</li></ul></div>
-<div class="phone rv" aria-hidden="true">
-<div class="notif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F07A5A" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg><span><b>انقطاع مياه · المنطقة ٣</b><br>اتعملت مهمة للفني</span></div>
-<h3 style="margin-top:8px">مهامي</h3>
-<div class="task"><b>فحص تسريب · الخزان ٢</b><small>اليوم ١١:٠٠ ص · قيد التنفيذ</small></div>
-<div class="task"><b>تغيير بطارية العداد</b><small>بكرة · جديدة</small></div>
-<div class="map"><span class="pin" style="right:30%;top:35%"></span><span class="pin" style="right:65%;top:60%"></span><span class="pin" style="right:48%;top:78%;background:#C0561F"></span></div>
+<section class="py-16 lg:py-28 bg-panel">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw] grid lg:grid-cols-2 gap-12 items-center">
+<div class="rv"><span class="text-sky font-bold">ويب وموبايل</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)] leading-tight mt-3">لوحة تحكم للإدارة، وتطبيق للفني في الموقع</h2>
+<ul class="mt-6 pr-5 list-disc grid gap-3 text-mut"><li>إشعارات فورية حسب مسؤولية كل شخص</li><li>امسح كود QR على الجهاز تفتح صفحته</li><li>«مهامي» للفني، والاتجاهات لحد الجهاز</li><li>فتح وغلق المحابس من الموبايل</li><li>عربي وإنجليزي، ويشتغل على Android وiOS</li></ul></div>
+<div class="rv relative w-[270px] h-[540px] mx-auto rounded-[42px] border-[10px] border-[#1B4251] bg-[#F3F6F5] text-[#10272F] px-4 py-6 flex flex-col gap-2.5 shadow-[0_40px_90px_#00000080] overflow-hidden" aria-hidden="true">
+<div class="animate-notif absolute top-3.5 inset-x-3 bg-[#10272F] text-ink rounded-2xl p-3 text-[13px] flex gap-2.5 items-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F07A5A" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg><span><b>انقطاع مياه · المنطقة ٣</b><br>اتعملت مهمة للفني</span></div>
+<h3 class="font-cairo text-[19px] mt-2">مهامي</h3>
+<div class="bg-white border border-[#DCE4E6] rounded-xl p-3"><b class="block text-sm">فحص تسريب · الخزان ٢</b><small class="text-xs text-[#4A5A60]">اليوم ١١:٠٠ ص · قيد التنفيذ</small></div>
+<div class="bg-white border border-[#DCE4E6] rounded-xl p-3"><b class="block text-sm">تغيير بطارية العداد</b><small class="text-xs text-[#4A5A60]">بكرة · جديدة</small></div>
+<div class="relative flex-1 rounded-xl bg-[#DCE9EE] bg-[radial-gradient(#B5CBD3_1.2px,transparent_1.2px)] [background-size:16px_16px]"><span class="pin absolute w-4 h-4 -m-2 rounded-full bg-[#176B8F] border-[3px] border-white" style="right:30%;top:35%"></span><span class="pin absolute w-4 h-4 -m-2 rounded-full bg-[#176B8F] border-[3px] border-white" style="right:65%;top:60%"></span><span class="pin absolute w-4 h-4 -m-2 rounded-full bg-[#C0561F] border-[3px] border-white" style="right:48%;top:78%"></span></div>
 </div>
 </div>
 </section>
 
-<section class="band" id="contact" style="padding-top:0">
-<div class="wrap">
-<div class="contact rv">
-<div><h2>نبدأ بتجربة صغيرة في موقع واحد، ثم نتوسع خطوة بخطوة</h2><p class="lead" style="margin-top:14px">احكيلنا عن أجهزتك ومكانها، ونجهزلك عرض مباشر للنظام على بيانات قريبة من شغلك.</p>
-<div class="info"><b>المهندس شعبان محمد عكاشه</b><span>01026123485</span><span>shabanokasha409@gmail.com</span></div></div>
-<form id="form" novalidate>
-<label for="f-name">الاسم<input id="f-name" type="text" autocomplete="name" required></label>
-<label for="f-phone">رقم الموبايل<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-<label for="f-domain">المجال<select id="f-domain"><option>المياه</option><option>الكهرباء</option><option>إنذار الحريق</option><option>الزراعة والري</option><option>المباني والكمبوندات</option><option>أخرى</option></select></label>
-<label for="f-msg">احكيلنا باختصار<textarea id="f-msg" rows="3"></textarea></label>
-<button class="btn" type="submit">جهّز الرسالة على واتساب</button>
-<p id="res" aria-live="polite"></p>
+<section id="contact" class="py-16 lg:py-28">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
+<div class="rv grid lg:grid-cols-2 gap-10 rounded-[30px] p-6 sm:p-14 bg-gradient-to-br from-[#176B8F] to-[#0D4258]">
+<div><h2 class="font-cairo font-extrabold text-[clamp(28px,3.4vw,42px)] leading-tight">نبدأ بتجربة صغيرة في موقع واحد، ثم نتوسع خطوة بخطوة</h2><p class="text-[#DCEEF4] mt-3.5">احكيلنا عن أجهزتك ومكانها، ونجهزلك عرض مباشر للنظام على بيانات قريبة من شغلك.</p>
+<div class="grid gap-2.5 mt-6 text-lg"><b>المهندس شعبان محمد عكاشه</b><span dir="ltr" class="text-right">01026123485</span><span dir="ltr" class="text-right">shabanokasha409@gmail.com</span></div></div>
+<form id="form" novalidate class="grid gap-3.5">
+<label for="f-name" class="grid gap-1.5 font-bold text-[15px]">الاسم<input id="f-name" type="text" autocomplete="name" required class="font-taj font-normal text-base px-3.5 py-3 rounded-xl border border-[#8CC0D3] bg-[#F3F6F5] text-[#10272F]"></label>
+<label for="f-phone" class="grid gap-1.5 font-bold text-[15px]">رقم الموبايل<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required dir="ltr" class="text-right font-taj font-normal text-base px-3.5 py-3 rounded-xl border border-[#8CC0D3] bg-[#F3F6F5] text-[#10272F]"></label>
+<label for="f-domain" class="grid gap-1.5 font-bold text-[15px]">المجال<select id="f-domain" class="font-taj font-normal text-base px-3.5 py-3 rounded-xl border border-[#8CC0D3] bg-[#F3F6F5] text-[#10272F]"><option>المياه</option><option>الكهرباء</option><option>إنذار الحريق</option><option>الزراعة والري</option><option>المباني والكمبوندات</option><option>أخرى</option></select></label>
+<label for="f-msg" class="grid gap-1.5 font-bold text-[15px]">احكيلنا باختصار<textarea id="f-msg" rows="3" class="font-taj font-normal text-base px-3.5 py-3 rounded-xl border border-[#8CC0D3] bg-[#F3F6F5] text-[#10272F]"></textarea></label>
+<button type="submit" class="min-h-12 rounded-2xl bg-ink text-[#0B2A35] font-bold transition hover:-translate-y-0.5">جهّز الرسالة على واتساب</button>
+<p id="res" class="text-[15px]" aria-live="polite"></p>
 </form>
 </div>
 </div>
 </section>
 </main>
 
-<footer><div class="wrap foot"><span class="brand" style="font-size:17px"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="none" stroke="#F2D59A" stroke-width="4"/><path d="M16 46V18l10 14 10-14v28" fill="none" stroke="#F2D59A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="40" r="5" fill="#F2D59A"/></svg>شركة المهندس سمارت</span><span>© ٢٠٢٦ جميع الحقوق محفوظة</span></div></footer>
+<footer class="border-t border-white/10 py-7 text-mut text-[15px]"><div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw] flex flex-wrap gap-4 justify-between items-center"><span class="flex items-center gap-2.5 font-cairo font-bold text-ink"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#176B8F"/><path d="M16 46V18l10 14 10-14v28" fill="none" stroke="#EEF4F3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="40" r="5" fill="#7CC8E8"/></svg>شركة المهندس سمارت</span><span>© ٢٠٢٦ جميع الحقوق محفوظة</span></div></footer>
 
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 
-/* data */
 const ic={live:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/>'};
 const feats=[['live','قراءات لحظية','التدفق والضغط والمنسوب والاستهلاك، على اللوحة وبالرسوم لأي فترة.'],['bell','تنبيهات فورية','إشعار على الموبايل والبريد لحظة المشكلة، وتصعيد لو محدش استجاب.'],['tool','صيانة منظمة','كل تنبيه يتحول لمهمة لفني، وتتابعها لحد ما تتقفل.'],['power','تحكم عن بُعد','افتح أو اقفل المحبس من التطبيق، واعرف الأمر اتنفذ ولا لأ.'],['map','خريطة واتجاهات','كل أجهزتك على الخريطة، وزر يوديك للجهاز.'],['shield','أمان وتقارير','بيانات كل عميل معزولة، صلاحيات، تحقق بخطوتين، وتقارير للإدارة.']];
-$('#cards').innerHTML=feats.map(([k,h,t])=>`<article class="card rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2D59A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg></div><h3>${h}</h3><p>${t}</p></article>`).join('');
+$('#cards').innerHTML=feats.map(([k,h,t])=>`<article class="card rv relative bg-panel border border-line rounded-[22px] p-7 overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:border-[#3E87A0]"><div class="relative grid place-items-center w-[54px] h-[54px] rounded-2xl bg-[#163C49] mb-[18px]"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC8E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg></div><h3 class="relative font-cairo text-[21px] mb-2">${h}</h3><p class="relative text-mut text-base">${t}</p></article>`).join('');
 const words=['قراءات لحظية','تنبيهات فورية','صيانة منظمة','تحكم عن بُعد','تقارير الاستهلاك','خريطة الأجهزة','قواعد ذكية','سجل التغييرات'];
-$('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+$('#track').innerHTML=[...words,...words].map(w=>`<span class="inline-flex items-center gap-3 font-cairo font-bold text-[19px] text-mut whitespace-nowrap"><i class="w-2 h-2 rounded-full bg-brand"></i>${w}</span>`).join('');
 
-const tank=`<svg viewBox="0 0 340 300" aria-hidden="true"><defs><clipPath id="tk"><rect x="60" y="40" width="130" height="220" rx="18"/></clipPath></defs><rect x="60" y="40" width="130" height="220" rx="18" fill="#163C49"/><g clip-path="url(#tk)"><g class="lvl"><g class="wv"><path d="M0 100Q15 90 30 100T60 100T90 100T120 100T150 100T180 100T210 100T240 100T270 100T300 100V300H0Z" fill="#1E9BD7" opacity=".5"/></g><g class="wv2"><path d="M0 106Q15 98 30 106T60 106T90 106T120 106T150 106T180 106T210 106T240 106T270 106T300 106V300H0Z" fill="#176B8F"/></g></g></g><rect x="60" y="40" width="130" height="220" rx="18" fill="none" stroke="#3E87A0" stroke-width="3"/><text x="265" y="140" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="44" fill="#EEF4F3">78٪</text><text x="265" y="172" text-anchor="middle" font-family="Tajawal" font-size="17" fill="#A9C2C8">منسوب الخزان</text></svg>`;
-const ring=(cx,v,c,l,n,d)=>`<g transform="translate(${cx} 140)"><circle r="42" fill="none" stroke="#163C49" stroke-width="11"/><circle r="42" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${(264*(1-v)).toFixed(0)}" transform="rotate(-90)" class="gauge" style="animation-delay:${d}s"/><text y="8" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="22" fill="#EEF4F3">${n}</text><text y="76" text-anchor="middle" font-family="Tajawal" font-size="16" fill="#A9C2C8">${l}</text></g>`;
+const DOM=[{id:'water',n:'المياه',c:'#4FB4F0',x:250,y:230,dev:['عداد المبنى أ','محبس الخط ٣','حساس ضغط ٢','خزان ٢','طلمبة ١','محبس الخط ١','عداد المبنى ب'],al:[2],act:[3,6,8,9,7,10,6,9,12,8]},
+{id:'power',n:'الكهرباء',c:'#E9B25C',x:720,y:210,dev:['عداد المصنع','لوحة الأحمال','مولد ١','عداد الإدارة','محول ٢','عداد المبنى أ'],al:[1],act:[5,7,6,9,11,8,7,6,8,10]},
+{id:'fire',n:'إنذار الحريق',c:'#F07A8A',x:760,y:590,dev:['لوحة الدور ٤','لوحة الدور ٢','كاشف دخان ٧','لوحة الجراج','كاشف دخان ٣'],al:[0],act:[2,2,3,2,9,3,2,2,3,2]},
+{id:'farm',n:'الزراعة والري',c:'#5ED3A6',x:240,y:600,dev:['محبس القطعة ٣','خزان الري','عداد البئر','محبس القطعة ١','حساس رطوبة ٢','طلمبة الري','محبس القطعة ٢'],al:[],act:[4,6,8,7,5,6,9,7,6,5]}];
+const CX=480,CY=410,G=$('#graph');
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+let defs='<defs><radialGradient id="gc" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7CC8E8"/><stop offset="1" stop-color="#1E9BD7" stop-opacity=".35"/></radialGradient><radialGradient id="hc"><stop offset="0" stop-color="#1E9BD7" stop-opacity=".55"/><stop offset="1" stop-color="#1E9BD7" stop-opacity="0"/></radialGradient>';
+let g='';
+DOM.forEach((d,di)=>{
+defs+=`<radialGradient id="g-${d.id}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="${d.c}"/><stop offset="1" stop-color="${d.c}" stop-opacity=".3"/></radialGradient><radialGradient id="h-${d.id}"><stop offset="0" stop-color="${d.c}" stop-opacity=".55"/><stop offset="1" stop-color="${d.c}" stop-opacity="0"/></radialGradient>`;
+const path=`M${CX} ${CY} Q${(CX+d.x)/2+30} ${(CY+d.y)/2-40} ${d.x} ${d.y}`;
+let b=`<g class="br" data-d="${d.id}"><path d="${path}" stroke="${d.c}" stroke-opacity=".5" stroke-width="3" fill="none" class="draw" style="--len:420;--dl:${.2+di*.15}s"/><path d="${path}" stroke="#E6F6FF" stroke-width="1.2" fill="none" class="flow" opacity=".7"/>`;
+if(!reduce)b+=[0,1.2].map(t=>`<circle r="3" fill="#fff"><animateMotion dur="2.4s" begin="${t+di*.3}s" repeatCount="indefinite" path="${path}"/></circle>`).join('');
+const base=Math.atan2(d.y-CY,d.x-CX),m=d.dev.length;
+d.dev.forEach((name,i)=>{const a=base+(i-(m-1)/2)*.46,r=110+rnd()*55;let x=d.x+r*Math.cos(a),y=d.y+r*Math.sin(a);x=Math.max(40,Math.min(960,x));y=Math.max(40,Math.min(760,y));const al=d.al.includes(i),dl=(1+di*.15+i*.07).toFixed(2);
+b+=`<path d="M${d.x} ${d.y}L${x.toFixed(0)} ${y.toFixed(0)}" stroke="${d.c}" stroke-opacity=".38" stroke-width="1" class="draw" style="--len:200;--dl:${dl}s"/>`;
+b+=`<g class="pop" style="--dl:${(+dl+.5).toFixed(2)}s">${al?`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="8" fill="none" stroke="#FF6B6B" stroke-width="1.5" class="alarm"/>`:''}<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="url(#h-${d.id})"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4.5" fill="${al?'#FF6B6B':d.c}"/><text x="${(x+10).toFixed(0)}" y="${(y+4).toFixed(0)}" font-size="12" fill="#CFE0E4" font-family="Tajawal" text-anchor="start" style="paint-order:stroke;stroke:#081A20;stroke-width:3px">${name}</text></g>`});
+b+=`<g class="pop" style="--dl:${.6+di*.15}s"><circle cx="${d.x}" cy="${d.y}" r="46" fill="url(#h-${d.id})" class="halo"/><circle cx="${d.x}" cy="${d.y}" r="31" fill="none" stroke="${d.c}" stroke-opacity=".5" stroke-dasharray="2 5" class="turn"/><circle cx="${d.x}" cy="${d.y}" r="22" fill="url(#g-${d.id})" stroke="#fff" stroke-opacity=".5" data-hub="${d.id}" style="cursor:pointer"/><text x="${d.x}" y="${d.y-42}" text-anchor="middle" font-size="15" font-weight="700" font-family="Cairo" fill="#EEF4F3" style="paint-order:stroke;stroke:#081A20;stroke-width:4px">${d.n}</text></g></g>`;
+g+=b});
+g+=`<g class="pop" style="--dl:0s"><circle cx="${CX}" cy="${CY}" r="92" fill="url(#hc)" class="halo"/><circle cx="${CX}" cy="${CY}" r="60" fill="none" stroke="#7CC8E8" stroke-opacity=".35"/><circle cx="${CX}" cy="${CY}" r="72" fill="none" stroke="#7CC8E8" stroke-opacity=".25" stroke-dasharray="1 6" class="turn"/><circle cx="${CX}" cy="${CY}" r="84" fill="none" stroke="#7CC8E8" stroke-opacity=".15" stroke-dasharray="8 10" class="turn rev"/><circle cx="${CX}" cy="${CY}" r="34" fill="url(#gc)" stroke="#fff" stroke-width="1.5"/><text x="${CX}" y="${CY+82+18}" text-anchor="middle" font-size="17" font-weight="800" font-family="Cairo" fill="#fff" style="paint-order:stroke;stroke:#081A20;stroke-width:4px">مؤسستك</text></g>`;
+let graphBuilt=false;
+const buildGraph=()=>{if(graphBuilt)return;graphBuilt=true;G.innerHTML=defs+'</defs>'+g};
+$('#legend').innerHTML=DOM.map(d=>`<button type="button" data-hub="${d.id}" class="flex items-center gap-1.5 min-h-9 px-3 rounded-full bg-night/80 border border-line text-[13px] text-mut hover:text-ink transition"><i class="w-2 h-2 rounded-full" style="background:${d.c}"></i>${d.n}</button>`).join('');
+const total={n:'كل المجالات',c:'#7CC8E8',act:[14,21,25,27,34,25,22,23,29,30]};
+const devAll=DOM.reduce((s,d)=>s+d.dev.length,0),alAll=DOM.reduce((s,d)=>s+d.al.length,0);
+const bars=$('#dp-bars');
+const countTo=(el,v)=>{const from=+el.textContent||0,t0=performance.now();if(reduce){el.textContent=v;return}const step=t=>{const k=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(v-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const show=d=>{const D=d||total;$('#dp-name').textContent=D.n;$('#dp-dot').style.background=D.c;const dev=d?d.dev.length:devAll,al=d?d.al.length:alAll;countTo($('#dp-dev'),dev);countTo($('#dp-al'),al);countTo($('#dp-on'),dev-al);const mx=Math.max(...D.act);bars.innerHTML=D.act.concat(D.act.slice().reverse()).map((v,i)=>`<span class="bar flex-1 rounded-sm" style="height:${(v/mx*100).toFixed(0)}%;background:${D.c};opacity:${(.35+i/30).toFixed(2)}"></span>`).join('');G.classList.toggle('focus',!!d);G.querySelectorAll('.br').forEach(b=>b.classList.toggle('on',!!d&&b.dataset.d===d.id))};
+let hover=false,auto=0;
+const pick=id=>show(DOM.find(d=>d.id===id));
+document.addEventListener('pointerover',e=>{const h=e.target.closest('[data-hub]');if(h&&(G.contains(h)||$('#legend').contains(h))){hover=true;pick(h.dataset.hub)}});
+document.addEventListener('pointerout',e=>{const h=e.target.closest('[data-hub]');if(h){hover=false;show(null)}});
+$('#legend').addEventListener('click',e=>{const h=e.target.closest('[data-hub]');if(h)pick(h.dataset.hub)});
+const tour=()=>{if(hover||reduce)return;auto=(auto+1)%(DOM.length+1);show(auto===DOM.length?null:DOM[auto])};
+let tourId=0;
+new IntersectionObserver(es=>{if(es[0].isIntersecting){buildGraph();show(null);if(!tourId)tourId=setInterval(tour,3200)}},{threshold:.25}).observe(G);
+
+const tank=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><defs><clipPath id="tk"><rect x="60" y="40" width="130" height="220" rx="18"/></clipPath></defs><rect x="60" y="40" width="130" height="220" rx="18" fill="#163C49"/><g clip-path="url(#tk)"><g class="lvl"><g class="wv"><path d="M0 100Q15 90 30 100T60 100T90 100T120 100T150 100T180 100T210 100T240 100T270 100T300 100V300H0Z" fill="#1E9BD7" opacity=".5"/></g><g class="wv2"><path d="M0 106Q15 98 30 106T60 106T90 106T120 106T150 106T180 106T210 106T240 106T270 106T300 106V300H0Z" fill="#176B8F"/></g></g></g><rect x="60" y="40" width="130" height="220" rx="18" fill="none" stroke="#3E87A0" stroke-width="3"/><text x="265" y="140" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="44" fill="#EEF4F3">78٪</text><text x="265" y="172" text-anchor="middle" font-family="Tajawal" font-size="17" fill="#A9C2C8">منسوب الخزان</text></svg>`;
 const w1='M38 62Q150 112 246 96',w2='M82 62Q170 128 258 110';
 const pulse=(p,b)=>`<circle r="8" fill="#E0A43A" opacity=".25"><animateMotion dur="1.8s" begin="${b}s" repeatCount="indefinite" path="${p}"/></circle><circle r="3.5" fill="#FFD27A"><animateMotion dur="1.8s" begin="${b}s" repeatCount="indefinite" path="${p}"/></circle>`;
 let wins='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)wins+=`<rect x="${252+c*20}" y="${118+r*22}" width="12" height="14" rx="2" class="win" style="animation-delay:${((r*3+c)*.23).toFixed(2)}s"/>`;
-const power=`<svg viewBox="0 0 340 300" aria-hidden="true"><path d="M60 40L40 200M60 40L80 200M44 170H76M48 132H72M52 96H68M46 170L72 132M74 170L48 132M50 132L68 96M70 132L52 96M30 200H90" fill="none" stroke="#3E87A0" stroke-width="3" stroke-linecap="round"/><path d="M34 62H86" stroke="#3E87A0" stroke-width="4" stroke-linecap="round"/><path d="${w1}" fill="none" stroke="#2E6474" stroke-width="2"/><path d="${w2}" fill="none" stroke="#2E6474" stroke-width="2"/>${pulse(w1,0)}${pulse(w1,.6)}${pulse(w1,1.2)}${pulse(w2,.3)}${pulse(w2,.9)}${pulse(w2,1.5)}<path d="M240 108L280 84L320 108V210H240Z" fill="#163C49" stroke="#3E87A0" stroke-width="2"/>${wins}<path d="M284 60l-9 14h7l-4 12 11-16h-7l4-10z" fill="#E0A43A" class="blink"/><rect x="104" y="178" width="124" height="66" rx="12" fill="#0F2A33" stroke="#3E87A0" stroke-width="2"/><text x="166" y="208" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="24" fill="#EEF4F3" id="kwh">1248.6</text><text x="166" y="232" text-anchor="middle" font-family="Tajawal" font-size="13" fill="#A9C2C8">كيلووات ساعة</text><text x="228" y="266" text-anchor="start" font-family="Tajawal" font-size="13" fill="#A9C2C8">الحمل</text><text x="104" y="266" direction="ltr" text-anchor="start" font-family="Cairo" font-weight="700" font-size="14" fill="#EEF4F3" id="loadpct">62%</text><rect x="104" y="274" width="124" height="10" rx="5" fill="#163C49"/><rect x="104" y="274" width="77" height="10" rx="5" fill="#E0A43A" id="loadbar" style="transition:width .8s,fill .4s"/><g id="peak" opacity="0" style="transition:opacity .4s"><rect x="236" y="226" width="92" height="30" rx="9" fill="#B5421F"/><text x="282" y="246" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#fff">حمل عالي</text></g></svg>`;
+const power=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><path d="M60 40L40 200M60 40L80 200M44 170H76M48 132H72M52 96H68M46 170L72 132M74 170L48 132M50 132L68 96M70 132L52 96M30 200H90" fill="none" stroke="#3E87A0" stroke-width="3" stroke-linecap="round"/><path d="M34 62H86" stroke="#3E87A0" stroke-width="4" stroke-linecap="round"/><path d="${w1}" fill="none" stroke="#2E6474" stroke-width="2"/><path d="${w2}" fill="none" stroke="#2E6474" stroke-width="2"/>${pulse(w1,0)}${pulse(w1,.6)}${pulse(w1,1.2)}${pulse(w2,.3)}${pulse(w2,.9)}${pulse(w2,1.5)}<path d="M240 108L280 84L320 108V210H240Z" fill="#163C49" stroke="#3E87A0" stroke-width="2"/>${wins}<path d="M284 60l-9 14h7l-4 12 11-16h-7l4-10z" fill="#E0A43A" class="blink"/><rect x="104" y="178" width="124" height="66" rx="12" fill="#0F2A33" stroke="#3E87A0" stroke-width="2"/><text x="166" y="208" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="24" fill="#EEF4F3" id="kwh">1248.6</text><text x="166" y="232" text-anchor="middle" font-family="Tajawal" font-size="13" fill="#A9C2C8">كيلووات ساعة</text><text x="228" y="266" text-anchor="start" font-family="Tajawal" font-size="13" fill="#A9C2C8">الحمل</text><text x="104" y="266" direction="ltr" text-anchor="start" font-family="Cairo" font-weight="700" font-size="14" fill="#EEF4F3" id="loadpct">62%</text><rect x="104" y="274" width="124" height="10" rx="5" fill="#163C49"/><rect x="104" y="274" width="77" height="10" rx="5" fill="#E0A43A" id="loadbar" style="transition:width .8s,fill .4s"/><g id="peak" opacity="0" style="transition:opacity .4s"><rect x="236" y="226" width="92" height="30" rx="9" fill="#B5421F"/><text x="282" y="246" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#fff">حمل عالي</text></g></svg>`;
 let fl='';for(let i=0;i<5;i++){const y=50+i*40,f=i===1;fl+=`<rect x="100" y="${y}" width="150" height="36" rx="3" fill="${f?'#4A2C26':'#163C49'}" stroke="#23505E"/>`+[0,1,2,3,4].map(j=>`<rect x="${112+j*22}" y="${y+10}" width="12" height="16" rx="2" fill="${f?'#F07A5A':'#2E6474'}"${f?' class="blink"':''}/>`).join('')+`<circle cx="236" cy="${y+18}" r="5" fill="${f?'#F07A5A':'#3DBA7E'}"${f?' class="blink"':''}/>`}
-const fire=`<svg viewBox="0 0 340 300" aria-hidden="true"><path d="M94 50L175 20L256 50" fill="none" stroke="#3E87A0" stroke-width="3"/>${fl}<rect x="84" y="252" width="182" height="6" rx="3" fill="#3E87A0"/><g transform="translate(20 96)"><rect width="74" height="30" rx="8" fill="#B5421F" class="blink"/><text x="37" y="20" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#fff">الدور ٤</text></g></svg>`;
-const farm=`<svg viewBox="0 0 340 300" aria-hidden="true"><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#23505E" stroke-width="12" stroke-linecap="round"/><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#3DBA7E" stroke-width="4" stroke-linecap="round" class="flow"/><rect x="12" y="122" width="36" height="56" rx="8" fill="#176B8F"/><g transform="translate(240 150)"><circle r="17" fill="#0B222A" stroke="#7CC8E8" stroke-width="3"/><path d="M-8-8L8 8M8-8L-8 8" stroke="#7CC8E8" stroke-width="3" stroke-linecap="round"/></g>${[70,150,230].map(y=>`<g transform="translate(300 ${y-26})">${[0,12,24].map(x=>`<path d="M${x} 20c0-10 6-14 6-20 0 6 6 10 6 20" fill="#3DBA7E"/>`).join('')}</g>`).join('')}</svg>`;
+const fire=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><path d="M94 50L175 20L256 50" fill="none" stroke="#3E87A0" stroke-width="3"/>${fl}<rect x="84" y="252" width="182" height="6" rx="3" fill="#3E87A0"/><g transform="translate(20 96)"><rect width="74" height="30" rx="8" fill="#B5421F" class="blink"/><text x="37" y="20" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#fff">الدور ٤</text></g></svg>`;
+const farm=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#23505E" stroke-width="12" stroke-linecap="round"/><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#3DBA7E" stroke-width="4" stroke-linecap="round" class="pipe"/><rect x="12" y="122" width="36" height="56" rx="8" fill="#176B8F"/><g transform="translate(240 150)"><circle r="17" fill="#0B222A" stroke="#7CC8E8" stroke-width="3"/><path d="M-8-8L8 8M8-8L-8 8" stroke="#7CC8E8" stroke-width="3" stroke-linecap="round"/></g>${[70,150,230].map(y=>`<g transform="translate(300 ${y-26})">${[0,12,24].map(x=>`<path d="M${x} 20c0-10 6-14 6-20 0 6 6 10 6 20" fill="#3DBA7E"/>`).join('')}</g>`).join('')}</svg>`;
 const doms=[['water','المياه','#1E9BD7','انقطاع وتسريب وضغط واستهلاك','عدادات وحساسات ضغط ومنسوب ومحابس، لشركات المياه والكمبوندات والمحطات.',['تنبيه لو الضغط نزل أو الخزان قرب يفضى','استهلاك كل منطقة يوم بيوم','فتح وغلق المحابس عن بُعد'],tank],['power','الكهرباء','#E0A43A','الأحمال والاستهلاك','عدادات الكهرباء والأحمال في المصانع والمباني، وتقارير الاستهلاك.',['قراءة العداد لحظة بلحظة بالكيلووات ساعة','تنبيه لو الحمل زاد عن الحد','مقارنة الاستهلاك بين الأيام والشهور، واكتشاف العداد اللي بطّل يبعت'],power],['fire','إنذار الحريق','#F07A5A','إنذار فوري للمسؤولين','لوحات إنذار الحريق في كل دور، وإشعار فوري للمسؤول والأمن.',['إشعار فوري بالدور والمكان','تصعيد لو محدش استجاب','سجل كامل لكل إنذار'],fire],['farm','الزراعة والري','#3DBA7E','الري والمحابس والخزانات','محابس الري ومنسوب الخزانات وتدفق المياه في المزارع.',['جدولة وفتح المحابس من الموبايل','تنبيه لو مفيش تدفق والمحبس مفتوح','متابعة استهلاك المياه لكل قطعة'],farm]];
-$('#tabs').innerHTML=doms.map(([id,n,c],i)=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><i style="background:${c}"></i>${n}</button>`).join('');
-$('#panels').innerHTML=doms.map(([id,n,c,sub,t,list,svg],i)=>`<div class="dom" role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}"${i?' hidden':''}><div><h3>${n}</h3><p class="lead" style="color:${c};font-weight:700;margin-bottom:8px">${sub}</p><p class="lead">${t}</p><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="scene">${svg}</div></div>`).join('');
+$('#tabs').innerHTML=doms.map(([id,n,c],i)=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" class="inline-flex items-center gap-2.5 min-h-[46px] px-5 rounded-full border border-line text-mut font-bold transition aria-selected:bg-ink aria-selected:text-night aria-selected:border-ink"><i class="w-2.5 h-2.5 rounded-full" style="background:${c}"></i>${n}</button>`).join('');
+$('#panels').innerHTML=doms.map(([id,n,c,sub,t,list,svg],i)=>`<div role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" class="grid md:grid-cols-[1fr_1.1fr] gap-10 items-center bg-night/40 border border-line rounded-[28px] p-6 sm:p-11"${i?' hidden':''}><div><h3 class="font-cairo text-[clamp(24px,2.6vw,32px)] mb-3">${n}</h3><p class="font-bold mb-2" style="color:${c}">${sub}</p><p class="text-mut">${t}</p><ul class="mt-4 pr-5 list-disc grid gap-2 text-mut">${list.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="scene animate-rise h-[300px] rounded-[20px] bg-deep grid place-items-center overflow-hidden">${svg}</div></div>`).join('');
 const tabs=[...document.querySelectorAll('[role=tab]')];
-const pick=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on){const s=p.querySelector('.scene');s.style.animation='none';s.offsetHeight;s.style.animation='';s.innerHTML=s.innerHTML}})};
-tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}})});
+const pickTab=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on){const s=p.querySelector('.scene');s.classList.remove('animate-rise');void s.offsetWidth;s.classList.add('animate-rise');s.innerHTML=s.innerHTML}})};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pickTab(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pickTab(n);n.focus()}})});
 
-/* live device card */
-const st={flow:12.4,press:2.1,level:78,open:true};const hist=Array.from({length:40},(_,i)=>2.1+Math.sin(i/4)*.15);
+const st={flow:12.4,press:2.1,level:78,open:true,load:62,kwh:1248.6};const hist=Array.from({length:40},(_,i)=>2.1+Math.sin(i/4)*.15);
 const sp=$('#spark');
-const draw=()=>{const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const lo=0.8,hi=2.8;const x=i=>W-(i/(hist.length-1))*W;const y=v=>H-6-((v-lo)/(hi-lo))*(H-12);const d=hist.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');const ty=y(1.5);sp.innerHTML=`<line x1="0" x2="${W}" y1="${ty}" y2="${ty}" stroke="#F07A5A" stroke-dasharray="4 5" stroke-opacity=".6"/><text x="6" y="${ty-6}" font-size="12" fill="#F59A80" font-family="Tajawal" direction="ltr" text-anchor="start">حد التنبيه 1.5</text><path d="${d}V${H}H${W}Z" fill="#F2D59A" opacity=".12"/><path d="${d}" fill="none" stroke="#F2D59A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(hist.length-1)}" cy="${y(hist[hist.length-1])}" r="4.5" fill="#FFF4DA"/>`};
+const draw=()=>{const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const lo=.8,hi=2.8;const x=i=>W-(i/(hist.length-1))*W;const y=v=>H-6-((v-lo)/(hi-lo))*(H-12);const d=hist.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');const ty=y(1.5);sp.innerHTML=`<line x1="0" x2="${W}" y1="${ty}" y2="${ty}" stroke="#F07A5A" stroke-dasharray="4 5" stroke-opacity=".6"/><text x="6" y="${ty-6}" font-size="12" fill="#F59A80" font-family="Tajawal" direction="ltr" text-anchor="start">حد التنبيه 1.5</text><path d="${d}V${H}H${W}Z" fill="#1E9BD7" opacity=".14"/><path d="${d}" fill="none" stroke="#1E9BD7" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(hist.length-1)}" cy="${y(hist[hist.length-1])}" r="4.5" fill="#7CC8E8"/>`};
 const roSpark=new ResizeObserver(draw);roSpark.observe(sp);
 const toast=$('#toast');let dip=0;
 const showToast=(a,b)=>{$('#t-title').textContent=a;$('#t-sub').textContent=b;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),4200)};
-const tick=()=>{dip++;let target=st.open?2.1:0.9;if(st.open&&dip%14>=10)target=1.3;st.press+=(target-st.press)*.35+(Math.random()-.5)*.06;st.flow+=((st.open?12.4:0)-st.flow)*.4+(st.open?(Math.random()-.5)*.4:0);st.level=Math.max(20,Math.min(96,st.level+(st.open?.15:-.1)));hist.unshift(st.press);hist.pop();$('#m-flow').textContent=Math.max(0,st.flow).toFixed(1);$('#m-press').textContent=st.press.toFixed(2);$('#m-level').textContent=Math.round(st.level);$('#w-press').classList.toggle('warn',st.press<1.5);st.load=Math.max(30,Math.min(97,(st.load||62)+(Math.random()-.5)*8+(dip%12>=8?7:-3)));st.kwh=(st.kwh||1248.6)+st.load*.004;const kw=document.getElementById('kwh');if(kw){kw.textContent=st.kwh.toFixed(1);const hi=st.load>85;document.getElementById('loadpct').textContent=Math.round(st.load)+'%';const lb=document.getElementById('loadbar');lb.setAttribute('width',(124*st.load/100).toFixed(1));lb.style.fill=hi?'#F07A5A':'#E0A43A';document.getElementById('peak').style.opacity=hi?1:0}if(st.open&&dip%14===11)showToast('انخفاض الضغط','المحطة الرئيسية · تم إشعار المسؤول');draw()};
+const tick=()=>{dip++;let target=st.open?2.1:.9;if(st.open&&dip%14>=10)target=1.3;st.press+=(target-st.press)*.35+(Math.random()-.5)*.06;st.flow+=((st.open?12.4:0)-st.flow)*.4+(st.open?(Math.random()-.5)*.4:0);st.level=Math.max(20,Math.min(96,st.level+(st.open?.15:-.1)));hist.unshift(st.press);hist.pop();$('#m-flow').textContent=Math.max(0,st.flow).toFixed(1);$('#m-press').textContent=st.press.toFixed(2);$('#m-level').textContent=Math.round(st.level);$('#w-press').classList.toggle('warn',st.press<1.5);
+st.load=Math.max(30,Math.min(97,st.load+(Math.random()-.5)*8+(dip%12>=8?7:-3)));st.kwh+=st.load*.004;const kw=document.getElementById('kwh');if(kw){kw.textContent=st.kwh.toFixed(1);const hi=st.load>85;document.getElementById('loadpct').textContent=Math.round(st.load)+'%';const lb=document.getElementById('loadbar');lb.setAttribute('width',(124*st.load/100).toFixed(1));lb.style.fill=hi?'#F07A5A':'#E0A43A';document.getElementById('peak').style.opacity=hi?1:0}
+if(st.open&&dip%14===11)showToast('انخفاض الضغط','المحطة الرئيسية · تم إشعار المسؤول');draw()};
 if(!reduce)setInterval(tick,1000);
 let busy=false;
-const send=open=>{if(busy)return;busy=true;const name=open?'فتح المحبس':'غلق المحبس';const c=$('#cmd');c.innerHTML=`<b>${name}</b> · جاري الإرسال…`;setTimeout(()=>{c.innerHTML=`<b>${name}</b> · أُرسل، بانتظار الجهاز`},700);setTimeout(()=>{st.open=open;c.innerHTML=`<b>${name}</b> · <span style="color:#3DBA7E;font-weight:700">نُفّذ</span>`;showToast(open?'المحبس اتفتح':'المحبس اتقفل','الأمر اتنفذ في ثانيتين');busy=false;if(reduce){st.flow=open?12.4:0;st.press=open?2.1:.9;tick()}},2000)};
+const send=open=>{if(busy)return;busy=true;const name=open?'فتح المحبس':'غلق المحبس';const c=$('#cmd');c.innerHTML=`<b class="text-ink">${name}</b> · جاري الإرسال…`;setTimeout(()=>{c.innerHTML=`<b class="text-ink">${name}</b> · أُرسل، بانتظار الجهاز`},700);setTimeout(()=>{st.open=open;c.innerHTML=`<b class="text-ink">${name}</b> · <span class="text-ok font-bold">نُفّذ</span>`;showToast(open?'المحبس اتفتح':'المحبس اتقفل','الأمر اتنفذ في ثانيتين');busy=false;if(reduce){st.flow=open?12.4:0;st.press=open?2.1:.9;tick()}},2000)};
 $('#open').addEventListener('click',()=>send(true));$('#close').addEventListener('click',()=>send(false));
 
-/* network background */
 const cv=$('#net'),cx=cv.getContext('2d');let pts=[],W=0,H=0,run=true;
-const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(70,W*H/16000));const pal=['#F2D59A','#5BB8F0','#E9B25C','#E8738F','#5ED3A6','#9C8CFF'];pts=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:i%9===0?Math.random()*3+4:Math.random()*1.6+1.2,c:pal[i%pal.length]}))};
-const roNet=new ResizeObserver(()=>{size();if(reduce)frame()});roNet.observe(cv);
-const frame=()=>{cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(242,213,154,${(1-d/130)*.32})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}const gr=cx.createRadialGradient(a.x,a.y,0,a.x,a.y,a.r*4);gr.addColorStop(0,a.c+'88');gr.addColorStop(1,a.c+'00');cx.fillStyle=gr;cx.beginPath();cx.arc(a.x,a.y,a.r*4,0,7);cx.fill();cx.fillStyle=a.c;cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill()}};
-const loop=()=>{if(run)frame();requestAnimationFrame(loop)};
+const pal=['#7CC8E8','#1E9BD7','#3DBA7E','#E0A43A'];
+const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(70,W*H/16000));pts=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:i%10===0?Math.random()*2.5+3:Math.random()*1.6+1,c:pal[i%pal.length],ph:Math.random()*6}))};
+const frame=t=>{cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(124,200,232,${(1-d/130)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}const pr=a.r*(4+Math.sin(t/600+a.ph)*1.2);const gr=cx.createRadialGradient(a.x,a.y,0,a.x,a.y,pr);gr.addColorStop(0,a.c+'77');gr.addColorStop(1,a.c+'00');cx.fillStyle=gr;cx.beginPath();cx.arc(a.x,a.y,pr,0,7);cx.fill();cx.fillStyle=a.c;cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill()}};
+const roNet=new ResizeObserver(()=>{size();if(reduce)frame(0)});roNet.observe(cv);
+const loop=t=>{if(run)frame(t);requestAnimationFrame(loop)};
 if(!reduce){new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(cv);requestAnimationFrame(loop)}
 
-/* card glow follows pointer */
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',`${e.clientX-r.left}px`);c.style.setProperty('--y',`${e.clientY-r.top}px`)}));
-
-/* reveal on scroll, scroll progress */
 if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');el.style.transitionDelay=`${(i%3)*.08}s`;io.observe(el)}})}
 const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=`${(h.scrollTop/(h.scrollHeight-h.clientHeight))*100}%`},{passive:true});
-
-/* menu */
 const menu=$('#menu'),links=$('#links');menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-/* contact: prepare a WhatsApp message */
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-name').value.trim(),p=$('#f-phone').value.trim(),res=$('#res');if(!n||!p){res.textContent='اكتب الاسم ورقم الموبايل الأول.';(!n?$('#f-name'):$('#f-phone')).focus();return}const msg=`السلام عليكم، أنا ${n}\nموبايل: ${p}\nالمجال: ${$('#f-domain').value}\n${$('#f-msg').value.trim()}`;const a=document.createElement('a');a.href=`https://wa.me/201026123485?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';a.textContent='افتح واتساب وابعت الرسالة';res.textContent='الرسالة جاهزة: ';res.appendChild(a);res.appendChild(document.createTextNode(' أو كلّمنا على 01026123485.'))});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-name').value.trim(),p=$('#f-phone').value.trim(),res=$('#res');if(!n||!p){res.textContent='اكتب الاسم ورقم الموبايل الأول.';(!n?$('#f-name'):$('#f-phone')).focus();return}const msg=`السلام عليكم، أنا ${n}\nموبايل: ${p}\nالمجال: ${$('#f-domain').value}\n${$('#f-msg').value.trim()}`;const a=document.createElement('a');a.href=`https://wa.me/201026123485?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';a.className='font-bold underline';a.textContent='افتح واتساب وابعت الرسالة';res.textContent='الرسالة جاهزة: ';res.appendChild(a);res.appendChild(document.createTextNode(' أو كلّمنا على 01026123485.'))});
 }
 </script>
 </body>
