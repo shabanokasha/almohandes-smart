@@ -39,6 +39,29 @@ body{overflow-x:clip}
 .bar:nth-child(3n){animation-delay:.4s}.bar:nth-child(3n+1){animation-delay:.8s}
 @keyframes barz{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
 [role=tabpanel][hidden]{display:none!important}
+.tabwrap{position:relative}
+#tind{position:absolute;top:0;height:100%;border-radius:9999px;background:#EEF4F3;box-shadow:0 8px 30px #7CC8E833;transition:left .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1);overflow:hidden;z-index:0}
+#tind i{position:absolute;bottom:0;right:0;height:3px;background:#1E9BD7;width:0}
+#tind i.run{animation:tprog var(--dur,6.5s) linear forwards}
+@keyframes tprog{to{width:100%}}
+[role=tab]{position:relative;z-index:1}
+[role=tab][aria-selected=true]{color:#07161C}
+.pin-l{animation:pinL .7s cubic-bezier(.2,.8,.2,1) both}.pin-r{animation:pinR .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pinL{from{opacity:0;transform:translateX(-70px) scale(.98);filter:blur(6px)}}
+@keyframes pinR{from{opacity:0;transform:translateX(70px) scale(.98);filter:blur(6px)}}
+.pout{animation:pout .28s ease-in both}
+@keyframes pout{to{opacity:0;transform:scale(.97);filter:blur(4px)}}
+.stg>*{animation:stg .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.09s + .15s)}
+@keyframes stg{from{opacity:0;transform:translateY(18px)}}
+.stg li{animation:stg .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.09s + .15s)}
+.chk path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s ease-out forwards;animation-delay:calc(var(--i,0)*.09s + .45s)}
+.chipz{animation:chip .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--dl,.5s)}
+@keyframes chip{from{opacity:0;transform:translateY(14px) scale(.8)}}
+.chipz{animation-name:chip,floaty;animation-duration:.7s,5s;animation-timing-function:cubic-bezier(.3,1.5,.5,1),ease-in-out;animation-iteration-count:1,infinite;animation-delay:var(--dl,.5s),calc(var(--dl,.5s) + .7s)}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.sglow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;animation:sglow 5s ease-in-out infinite;pointer-events:none}
+@keyframes sglow{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:.6;transform:scale(1.08)}}
+
 #graph .br{transition:opacity .45s}
 #graph.focus .br{opacity:.12}
 #graph.focus .br.on{opacity:1}
@@ -164,8 +187,11 @@ body{overflow-x:clip}
 <section id="domains" class="py-16 lg:py-28 bg-panel">
 <div class="max-w-[1240px] mx-auto px-4 sm:px-[4vw]">
 <div class="rv flex flex-col gap-3 mb-8"><span class="text-sky font-bold">المجالات</span><h2 class="font-cairo font-extrabold text-[clamp(28px,3.6vw,46px)]">منصة واحدة لأكتر من مجال</h2><p class="text-mut max-w-[620px]">ابدأ بمجال واحد، وضيف الباقي بعدين من غير ما تغير حاجة.</p></div>
-<div id="tabs" role="tablist" class="flex flex-wrap gap-2.5 mb-7"></div>
-<div id="panels"></div>
+<div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+<div class="tabwrap" id="tabwrap"><span id="tind" aria-hidden="true"><i></i></span><div id="tabs" role="tablist" class="relative flex flex-wrap gap-2.5"></div></div>
+<div class="flex gap-2"><button id="tprev" type="button" aria-label="المجال السابق" class="grid place-items-center w-11 h-11 rounded-full border border-line hover:bg-panel2 transition"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button id="tnext" type="button" aria-label="المجال التالي" class="grid place-items-center w-11 h-11 rounded-full border border-line hover:bg-panel2 transition"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div>
+</div>
+<div id="panels" class="touch-pan-y select-none"></div>
 </div>
 </section>
 
@@ -271,11 +297,30 @@ let fl='';for(let i=0;i<5;i++){const y=50+i*40,f=i===1;fl+=`<rect x="100" y="${y
 const fire=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><path d="M94 50L175 20L256 50" fill="none" stroke="#3E87A0" stroke-width="3"/>${fl}<rect x="84" y="252" width="182" height="6" rx="3" fill="#3E87A0"/><g transform="translate(20 96)"><rect width="74" height="30" rx="8" fill="#B5421F" class="blink"/><text x="37" y="20" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#fff">الدور ٤</text></g></svg>`;
 const farm=`<svg viewBox="0 0 340 300" class="w-full h-full" aria-hidden="true"><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#23505E" stroke-width="12" stroke-linecap="round"/><path d="M30 150H160M160 150V70H310M160 150H310M160 150V230H310" fill="none" stroke="#3DBA7E" stroke-width="4" stroke-linecap="round" class="pipe"/><rect x="12" y="122" width="36" height="56" rx="8" fill="#176B8F"/><g transform="translate(240 150)"><circle r="17" fill="#0B222A" stroke="#7CC8E8" stroke-width="3"/><path d="M-8-8L8 8M8-8L-8 8" stroke="#7CC8E8" stroke-width="3" stroke-linecap="round"/></g>${[70,150,230].map(y=>`<g transform="translate(300 ${y-26})">${[0,12,24].map(x=>`<path d="M${x} 20c0-10 6-14 6-20 0 6 6 10 6 20" fill="#3DBA7E"/>`).join('')}</g>`).join('')}</svg>`;
 const doms=[['water','المياه','#1E9BD7','انقطاع وتسريب وضغط واستهلاك','عدادات وحساسات ضغط ومنسوب ومحابس، لشركات المياه والكمبوندات والمحطات.',['تنبيه لو الضغط نزل أو الخزان قرب يفضى','استهلاك كل منطقة يوم بيوم','فتح وغلق المحابس عن بُعد'],tank],['power','الكهرباء','#E0A43A','الأحمال والاستهلاك','عدادات الكهرباء والأحمال في المصانع والمباني، وتقارير الاستهلاك.',['قراءة العداد لحظة بلحظة بالكيلووات ساعة','تنبيه لو الحمل زاد عن الحد','مقارنة الاستهلاك بين الأيام والشهور، واكتشاف العداد اللي بطّل يبعت'],power],['fire','إنذار الحريق','#F07A5A','إنذار فوري للمسؤولين','لوحات إنذار الحريق في كل دور، وإشعار فوري للمسؤول والأمن.',['إشعار فوري بالدور والمكان','تصعيد لو محدش استجاب','سجل كامل لكل إنذار'],fire],['farm','الزراعة والري','#3DBA7E','الري والمحابس والخزانات','محابس الري ومنسوب الخزانات وتدفق المياه في المزارع.',['جدولة وفتح المحابس من الموبايل','تنبيه لو مفيش تدفق والمحبس مفتوح','متابعة استهلاك المياه لكل قطعة'],farm]];
-$('#tabs').innerHTML=doms.map(([id,n,c],i)=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" class="inline-flex items-center gap-2.5 min-h-[46px] px-5 rounded-full border border-line text-mut font-bold transition aria-selected:bg-ink aria-selected:text-night aria-selected:border-ink"><i class="w-2.5 h-2.5 rounded-full" style="background:${c}"></i>${n}</button>`).join('');
-$('#panels').innerHTML=doms.map(([id,n,c,sub,t,list,svg],i)=>`<div role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" class="grid md:grid-cols-[1fr_1.1fr] gap-10 items-center bg-night/40 border border-line rounded-[28px] p-6 sm:p-11"${i?' hidden':''}><div><h3 class="font-cairo text-[clamp(24px,2.6vw,32px)] mb-3">${n}</h3><p class="font-bold mb-2" style="color:${c}">${sub}</p><p class="text-mut">${t}</p><ul class="mt-4 pr-5 list-disc grid gap-2 text-mut">${list.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="scene animate-rise h-[300px] rounded-[20px] bg-deep grid place-items-center overflow-hidden">${svg}</div></div>`).join('');
-const tabs=[...document.querySelectorAll('[role=tab]')];
-const pickTab=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on){const s=p.querySelector('.scene');s.classList.remove('animate-rise');void s.offsetWidth;s.classList.add('animate-rise');s.innerHTML=s.innerHTML}})};
-tabs.forEach((b,i)=>{b.addEventListener('click',()=>pickTab(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pickTab(n);n.focus()}})});
+const chips={water:[['ضغط الخط',2.1,'بار',1],['استهلاك اليوم',320,'م³',0]],power:[['أعلى حمل اليوم',91,'٪',0],['عدادات متصلة',6,'',0]],fire:[['زمن الإشعار',3,'ثانية',0],['لوحات متصلة',5,'',0]],farm:[['مياه الري اليوم',86,'م³',0],['محابس مفتوحة',3,'',0]]};
+$('#tabs').innerHTML=doms.map(([id,n,c],i)=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" class="inline-flex items-center gap-2.5 min-h-[46px] px-5 rounded-full border border-line text-mut font-bold transition-colors duration-300"><i class="w-2.5 h-2.5 rounded-full" style="background:${c}"></i>${n}</button>`).join('');
+const chk=`<svg class="chk flex-none mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#23505E" stroke-width="2"/><path d="m7.5 12.5 3 3 6-6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+$('#panels').innerHTML=doms.map(([id,n,c,sub,t,list,svg],i)=>`<div role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" class="grid md:grid-cols-[1fr_1.1fr] gap-10 items-center bg-night/40 border border-line rounded-[28px] p-6 sm:p-11"${i?' hidden':''}><div class="stg"><h3 class="font-cairo text-[clamp(24px,2.6vw,32px)] mb-3" style="--i:0">${n}</h3><p class="font-bold mb-2" style="--i:1;color:${c}">${sub}</p><p class="text-mut" style="--i:2">${t}</p><ul class="mt-4 grid gap-2.5 text-mut" style="--i:3">${list.map((x,k)=>`<li class="flex gap-2.5 stg-li" style="--i:${k+3};color:${c}">${chk.replace('class="chk','style="--i:'+(k+3)+'" class="chk')}<span class="text-mut">${x}</span></li>`).join('')}</ul></div><div class="scene relative h-[300px] rounded-[20px] bg-deep grid place-items-center overflow-hidden"><span class="sglow" style="background:radial-gradient(circle,${c}40,transparent 65%)"></span>${svg}${chips[id].map((ch,k)=>`<div class="chipz absolute ${k?'bottom-4 left-4':'top-4 right-4'} bg-night/85 backdrop-blur border border-line rounded-2xl px-3.5 py-2.5" style="--dl:${(.55+k*.2).toFixed(2)}s"><small class="block text-mut text-[12px]">${ch[0]}</small><b class="font-cairo text-xl tabular-nums" data-to="${ch[1]}" data-dec="${ch[3]}">0</b> <span class="text-[12px] text-mut">${ch[2]}</span></div>`).join('')}</div></div>`).join('');
+const tabs=[...document.querySelectorAll('[role=tab]')],tind=$('#tind'),tbar=tind.querySelector('i');
+let cur=0,dur=6500,timer=0,paused=false,inView=false,busyT=false;
+const moveInd=()=>{const b=tabs[cur],w=$('#tabwrap').getBoundingClientRect(),r=b.getBoundingClientRect();tind.style.left=(r.left-w.left)+'px';tind.style.width=r.width+'px';tind.style.top=(r.top-w.top)+'px';tind.style.height=r.height+'px'};
+const runBar=()=>{tbar.classList.remove('run');void tbar.offsetWidth;tind.style.setProperty('--dur',dur+'ms');if(!paused&&inView&&!reduce)tbar.classList.add('run');else tbar.style.width=paused?getComputedStyle(tbar).width:'0'};
+const countIn=p=>p.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,dec=+el.dataset.dec,t0=performance.now()+650;if(reduce){el.textContent=to.toFixed(dec);return}el.textContent=(0).toFixed(dec);const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=(to*(1-(1-k)**3)).toFixed(dec);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+const replay=p=>{p.innerHTML=p.innerHTML;countIn(p)};
+const go=(n,dir)=>{n=(n+tabs.length)%tabs.length;if(n===cur||busyT)return;busyT=true;const old=document.getElementById(tabs[cur].getAttribute('aria-controls')),nw=document.getElementById(tabs[n].getAttribute('aria-controls'));const d=dir??(n>cur?1:-1);tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1});const prev=cur;cur=n;moveInd();
+const swap=()=>{old.hidden=true;old.classList.remove('pout','pin-l','pin-r');nw.hidden=false;nw.classList.remove('pin-l','pin-r');void nw.offsetWidth;nw.classList.add(d>0?'pin-l':'pin-r');replay(nw);busyT=false;runBar()};
+if(reduce){swap();return}old.classList.add('pout');setTimeout(swap,260)};
+const next=()=>go(cur+1,1),prevT=()=>go(cur-1,-1);
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{go(i);restart()});b.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){go(cur+d,d);tabs[cur].focus();restart()}})});
+$('#tnext').addEventListener('click',()=>{next();restart()});$('#tprev').addEventListener('click',()=>{prevT();restart()});
+const restart=()=>{clearInterval(timer);if(!reduce&&inView)timer=setInterval(()=>{if(!paused)next()},dur);runBar()};
+const dsec=$('#domains');
+dsec.addEventListener('pointerenter',()=>{paused=true;runBar()});dsec.addEventListener('pointerleave',()=>{paused=false;restart()});
+dsec.addEventListener('focusin',()=>{paused=true;runBar()});dsec.addEventListener('focusout',()=>{paused=false;restart()});
+let sx=null;const pn=$('#panels');pn.addEventListener('pointerdown',e=>{sx=e.clientX});pn.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){dx<0?next():prevT();restart()}});
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;moveInd();restart()},{threshold:.3}).observe(dsec);
+const roTabs=new ResizeObserver(moveInd);roTabs.observe($('#tabwrap'));
+moveInd();countIn(document.getElementById('p-water'));
 
 const st={flow:12.4,press:2.1,level:78,open:true,load:62,kwh:1248.6};const hist=Array.from({length:40},(_,i)=>2.1+Math.sin(i/4)*.15);
 const sp=$('#spark');
